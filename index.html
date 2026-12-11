@@ -12,7 +12,7 @@
   <!-- SheetJS CDN (엑셀 .xlsx 생성 및 다운로드) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
-  <!-- Google Fonts: Noto Sans KR -->
+  <!-- Noto Sans KR 폰트 -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -36,15 +36,36 @@
     @media (max-width: 767px) {
       body { padding-bottom: 76px; }
     }
+
+    /* 가로세로 퍼즐 입력칸 스타일 */
+    .cw-cell-input {
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1rem;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #0f172a;
+      padding: 0;
+    }
+    .cw-cell-input:focus {
+      background-color: #ccfbf1;
+    }
+    /* SVG 오류 클릭 영역 커서 */
+    .svg-error-hotspot {
+      cursor: pointer;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- ==================== PC 상단 내비게이션 바 ==================== -->
+  <!-- ==================== 상단 헤더 & PC 내비게이션 ==================== -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="h-16 md:h-20 flex items-center justify-between gap-3">
-        <!-- 로고 및 타이틀 -->
+        <!-- 로고 및 앱 이름 -->
         <button type="button" onclick="switchView('home')" class="flex items-center gap-3 text-left group">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-700 to-emerald-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
             위+
@@ -60,7 +81,7 @@
         <!-- PC 메인 메뉴 -->
         <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1.5 rounded-xl" aria-label="주 메뉴">
           <button type="button" data-nav="home" onclick="switchView('home')" class="pc-nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition">메인 화면</button>
-          <button type="button" data-nav="submit" onclick="switchView('submit')" class="pc-nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition">활동지 제출</button>
+          <button type="button" data-nav="mission" onclick="switchView('mission')" class="pc-nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition">활동지·미션 제출</button>
           <button type="button" data-nav="gallery" onclick="switchView('gallery')" class="pc-nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition">우수사례 공유관</button>
           <button type="button" data-nav="vote" onclick="switchView('vote')" class="pc-nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition">기관별 투표</button>
           <button type="button" data-nav="results" onclick="switchView('results')" class="pc-nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition">투표 결과</button>
@@ -72,7 +93,7 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
-          <span>관리자</span>
+          <span>센터 관리자</span>
         </button>
       </div>
     </div>
@@ -82,26 +103,26 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
     <!-- ================================================================ -->
-    <!-- 1. 메인 화면 -->
+    <!-- 1. 메인 화면 (홈) -->
     <!-- ================================================================ -->
     <section id="view-home" class="space-y-6">
       <!-- 히어로 배너 -->
-      <div class="bg-gradient-to-br from-teal-800 via-teal-700 to-emerald-600 rounded-3xl p-6 sm:p-10 text-white shadow-lg relative overflow-hidden">
-        <div class="relative z-10 max-w-3xl space-y-4">
+      <div class="bg-gradient-to-br from-teal-800 via-teal-700 to-emerald-600 rounded-3xl p-6 sm:p-10 text-white shadow-lg">
+        <div class="max-w-3xl space-y-4">
           <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-white/15 border border-white/25 px-3 py-1 rounded-full">
-            급식소 위생 관리 향상 사업 「위생더하기」
+            2027년 급식소 위생 관리 향상 사업 「위생더하기」
           </span>
           <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight">
             작은 실천을 더해,<br class="sm:hidden" /> 안전한 급식환경 만들기
           </h2>
           <p class="text-sm sm:text-base text-teal-50 leading-relaxed">
-            파주시 어린이·사회복지급식관리지원센터 「위생더하기 온라인 공유관」입니다.
-            별도 회원가입 없이 활동지를 제출하고, 센터 승인을 거친 우수사례에 고유 인증번호로 투표해 보세요.
+            1차·2차·3차 참여형 위생 활동지와 현장 실천 기록지를 별도 회원가입 없이 제출하고,
+            센터 승인 우수사례를 공유하며 기관별 고유 인증번호로 투표하는 온라인 공간입니다.
           </p>
           <div class="flex flex-wrap gap-2.5 pt-2">
-            <button type="button" onclick="switchView('submit')"
+            <button type="button" onclick="openMissionDirect('1차', 'activity')"
               class="px-5 py-3 rounded-xl bg-white text-teal-800 hover:bg-teal-50 font-extrabold text-sm shadow-sm transition">
-              활동지 제출하기
+              활동지·미션 참여하기
             </button>
             <button type="button" onclick="switchView('gallery')"
               class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-sm shadow-sm transition">
@@ -111,313 +132,555 @@
               class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-sm transition">
               기관별 온라인 투표
             </button>
-            <button type="button" onclick="switchView('results')"
-              class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-sm transition">
-              투표 결과 보기
-            </button>
           </div>
         </div>
       </div>
 
-      <!-- 시연용 예시 데이터 일괄 생성 배너 -->
-      <div class="bg-emerald-50 border-2 border-dashed border-emerald-300 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="space-y-1 text-center sm:text-left">
-          <h3 class="text-base font-extrabold text-emerald-900">바로 체험해 보고 싶으신가요?</h3>
-          <p class="text-xs sm:text-sm text-emerald-800">
-            어린이급식소 3곳·사회복지급식소 3곳의 승인 완료 사례 + 승인 대기 1곳 + 테스트용 인증번호(PJ-2027-1001~1008) + 예시 투표 기록을 즉시 생성합니다.
-          </p>
+      <!-- 공유관 오픈일 & 투표 기간 요약 배너 -->
+      <div id="home-schedule-banner" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- 1차 · 2차 · 3차 미션 안내 카드 (관리자 설정 기한 자동 반영) -->
+      <div class="space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 border-l-4 border-teal-600 pl-3">
+            2027년 「위생더하기」 1차 · 2차 · 3차 미션 안내
+          </h3>
+          <span class="text-xs text-slate-500">※ 관리자 페이지에서 설정한 미션 기한이 자동 반영됩니다.</span>
         </div>
-        <button type="button" onclick="seedDemoData()"
-          class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-sm transition shrink-0">
-          시연용 예시 데이터 일괄 생성
-        </button>
+        <div id="home-missions-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-5"></div>
       </div>
 
-      <!-- 실시간 현황 카드 -->
+      <!-- 실시간 현황 통계 카드 -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-          <p class="text-xs font-bold text-slate-500">전체 제출 건수</p>
+          <p class="text-xs font-bold text-slate-500">실천 기록지 제출</p>
           <p id="stat-total-sub" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5">0<span class="text-sm font-semibold text-slate-500 ml-1">건</span></p>
           <p id="stat-pending-sub" class="text-[11px] font-semibold text-amber-600 mt-1">승인 대기 0건</p>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-          <p class="text-xs font-bold text-slate-500">승인 공개 사례 수</p>
+          <p class="text-xs font-bold text-slate-500">승인 공개 사례</p>
           <p id="stat-approved-sub" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1.5">0<span class="text-sm font-semibold text-slate-500 ml-1">건</span></p>
           <p class="text-[11px] text-slate-400 mt-1">센터 승인 완료 기준</p>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-          <p class="text-xs font-bold text-slate-500">발급 인증번호 수</p>
-          <p id="stat-total-codes" class="text-2xl sm:text-3xl font-extrabold text-teal-700 mt-1.5">0<span class="text-sm font-semibold text-slate-500 ml-1">개</span></p>
-          <p class="text-[11px] text-slate-400 mt-1">등록 급식소 인증용</p>
+          <p class="text-xs font-bold text-slate-500">활동지 참여 건수</p>
+          <p id="stat-total-act" class="text-2xl sm:text-3xl font-extrabold text-teal-700 mt-1.5">0<span class="text-sm font-semibold text-slate-500 ml-1">건</span></p>
+          <p class="text-[11px] text-slate-400 mt-1">퀴즈·퍼즐·숨은오류 합계</p>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-          <p class="text-xs font-bold text-slate-500">투표 참여 기관 수</p>
+          <p class="text-xs font-bold text-slate-500">온라인 투표 참여</p>
           <p id="stat-total-votes" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5">0<span class="text-sm font-semibold text-slate-500 ml-1">기관</span></p>
-          <p class="text-[11px] text-slate-400 mt-1">기관당 1회 참여</p>
+          <p id="stat-total-codes" class="text-[11px] text-slate-400 mt-1">발급 인증번호 0개</p>
         </div>
       </div>
 
-      <!-- 5단계 참여 절차 안내 -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
-        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 border-l-4 border-teal-600 pl-3">
-          「위생더하기」 5단계 참여 절차
-        </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-            <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-teal-700 text-white">① 활동지 작성</span>
-            <h4 class="font-bold text-slate-800 text-sm">현장 실천 및 기록</h4>
-            <p class="text-xs text-slate-600 leading-relaxed">1~3차 실천 과제를 수행하고 사진과 비결을 활동지에 기록합니다.</p>
-          </div>
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-            <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-teal-600 text-white">② 제출·자동 변환</span>
-            <h4 class="font-bold text-slate-800 text-sm">PDF·사진 간편 제출</h4>
-            <p class="text-xs text-slate-600 leading-relaxed">회원가입 없이 올리면 고화질 이미지로 자동 압축·변환됩니다.</p>
-          </div>
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-            <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">③ 센터 승인·공개</span>
-            <h4 class="font-bold text-slate-800 text-sm">검토 후 공유관 게시</h4>
-            <p class="text-xs text-slate-600 leading-relaxed">센터 담당자의 검토 및 승인을 거쳐 온라인 공유관에 공개됩니다.</p>
-          </div>
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-            <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-700 text-white">④ 인증번호 투표</span>
-            <h4 class="font-bold text-slate-800 text-sm">기관당 1회 온라인 투표</h4>
-            <p class="text-xs text-slate-600 leading-relaxed">고유 인증번호로 본인 기관 외 가장 따라 해보고 싶은 사례에 투표합니다.</p>
-          </div>
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-            <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-600 text-white">⑤ 결과 집계·선정</span>
-            <h4 class="font-bold text-slate-800 text-sm">실시간 순위 및 시상</h4>
-            <p class="text-xs text-slate-600 leading-relaxed">유형별 득표수를 자동 집계하여 최우수·우수·장려 기관을 선정합니다.</p>
-          </div>
+      <!-- 시연용 예시 데이터 일괄 생성 배너 -->
+      <div class="bg-emerald-50 border-2 border-dashed border-emerald-300 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="space-y-1 text-center sm:text-left">
+          <h3 class="text-sm sm:text-base font-extrabold text-emerald-900">바로 체험해 보고 싶으신가요?</h3>
+          <p class="text-xs sm:text-sm text-emerald-800">
+            1~3차 실천 기록지(승인 6건·대기 1건), 1~3차 활동지 참여 기록, 테스트용 인증번호(PJ-2027-1001~1008) 및 예시 투표 기록을 즉시 생성합니다.
+          </p>
         </div>
+        <button type="button" onclick="seedDemoData()"
+          class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition shrink-0">
+          시연용 예시 데이터 일괄 생성
+        </button>
       </div>
     </section>
 
     <!-- ================================================================ -->
-    <!-- 2. 활동지 제출 (별도 회원가입 없음) -->
+    <!-- 2. 활동지 · 미션 제출 (1차 · 2차 · 3차 탭 & 일정 연동) -->
     <!-- ================================================================ -->
-    <section id="view-submit" class="hidden max-w-4xl mx-auto space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-6">
-        <div class="border-b border-slate-100 pb-4">
-          <span class="text-xs font-bold text-teal-800 bg-teal-50 px-2.5 py-1 rounded-full">별도 회원가입 없이 바로 제출</span>
-          <h2 class="text-xl font-extrabold text-slate-900 mt-2">우리 기관 위생 실천 활동지 제출</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            PDF(최대 3페이지) 또는 사진(JPG·PNG, 최대 3장)을 업로드하면 자동으로 이미지 변환·압축되어 저장됩니다.
-          </p>
+    <section id="view-mission" class="hidden space-y-6">
+      <!-- 상단 1차 · 2차 · 3차 선택 탭 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">차수별 활동지 참여 및 실천 기록지 제출</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">참여할 차수를 선택한 뒤 참여형 활동지와 현장 실천 기록지를 진행해 주세요.</p>
+          </div>
+          <span class="text-xs font-bold text-teal-800 bg-teal-50 px-3 py-1 rounded-full self-start sm:self-auto">별도 회원가입 없음</span>
         </div>
 
-        <form id="submit-form" onsubmit="handleSubmission(event)" class="space-y-5">
-          <!-- 급식소 유형 & 기관명 -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="sub-agency-type" class="block text-xs font-bold text-slate-700 mb-1.5">
-                급식소 유형 <span class="text-rose-600">*</span>
-              </label>
-              <select id="sub-agency-type" required
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
-                <option value="어린이급식소">어린이급식소</option>
-                <option value="사회복지급식소">사회복지급식소</option>
-              </select>
-            </div>
+        <div id="mission-round-tabs" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+      </div>
 
-            <div>
-              <label for="sub-agency-name" class="block text-xs font-bold text-slate-700 mb-1.5">
-                기관명 <span class="text-rose-600">*</span>
-                <span class="text-[11px] font-semibold text-teal-700 ml-1">(온라인 공유관에 공개됨)</span>
-              </label>
-              <input type="text" id="sub-agency-name" list="registered-agencies-datalist" required
-                placeholder="예: 파주햇살어린이집"
-                oninput="autoSelectTypeByAgency(this.value)"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-              <datalist id="registered-agencies-datalist"></datalist>
+      <!-- 기간 외 차단 안내 화면 -->
+      <div id="mission-locked-box" class="hidden bg-white rounded-2xl border-2 border-dashed border-slate-300 p-10 text-center space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h3 id="mission-locked-title" class="text-lg font-extrabold text-slate-800">현재 참여 기간이 아닙니다</h3>
+        <p id="mission-locked-period" class="text-sm font-bold text-teal-700"></p>
+        <p class="text-xs text-slate-500">운영 기간은 센터 관리자 페이지에서 언제든 변경할 수 있습니다.</p>
+      </div>
+
+      <!-- 기간 내 정상 참여 영역 -->
+      <div id="mission-active-area" class="space-y-5">
+        <!-- 서브 탭: 참여형 활동지 vs 실천 기록지 제출 -->
+        <div class="flex gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-xs max-w-xl">
+          <button type="button" data-msub="activity" onclick="setMissionSubTab('activity')"
+            class="msub-btn flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition">
+            ① 참여형 활동지 풀기
+          </button>
+          <button type="button" data-msub="record" onclick="setMissionSubTab('record')"
+            class="msub-btn flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition">
+            ② 실천 기록지 제출 (PDF·사진)
+          </button>
+        </div>
+
+        <!-- (A) 참여형 활동지 영역 -->
+        <div id="mission-sub-activity" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-6">
+          <!-- 활동지 공통 참여자 정보 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+            <p class="text-xs font-extrabold text-teal-800">참여 기관 정보 입력 (결과 저장용)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="act-agency-type" class="block text-[11px] font-bold text-slate-600 mb-1">급식소 유형</label>
+                <select id="act-agency-type"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+                  <option value="어린이급식소">어린이급식소</option>
+                  <option value="사회복지급식소">사회복지급식소</option>
+                </select>
+              </div>
+              <div>
+                <label for="act-agency-name" class="block text-[11px] font-bold text-slate-600 mb-1">기관명 <span class="text-rose-600">*</span></label>
+                <input type="text" id="act-agency-name" list="registered-agencies-datalist"
+                  placeholder="예: 파주햇살어린이집"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              </div>
             </div>
           </div>
 
-          <!-- 담당자명 & 연락처 -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="sub-manager" class="block text-xs font-bold text-slate-700 mb-1.5">
-                담당자명 <span class="text-rose-600">*</span>
-              </label>
-              <input type="text" id="sub-manager" required placeholder="예: 김파주"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <!-- 1차 활동지: 위생 지식 한판승부! (7문항 퀴즈) -->
+          <div id="activity-round-1" class="space-y-5">
+            <div class="border-b border-slate-100 pb-3">
+              <span class="text-xs font-bold bg-teal-50 text-teal-800 px-2.5 py-0.5 rounded-full">1차 활동지</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">위생 지식 한판승부! (온라인 위생 지식 퀴즈 7문항)</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">모든 문항을 선택하고 [채점 및 결과 저장]을 누르면 즉시 점수와 해설을 확인할 수 있습니다.</p>
+            </div>
+            <div id="quiz-container" class="space-y-4"></div>
+            <div class="flex flex-wrap gap-2.5 pt-2">
+              <button type="button" onclick="gradeQuiz()"
+                class="px-6 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-extrabold shadow-sm transition">
+                채점 및 결과 저장
+              </button>
+              <button type="button" onclick="resetQuiz()"
+                class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+                다시 풀기
+              </button>
+            </div>
+            <div id="quiz-result-box" class="hidden rounded-2xl p-5 border"></div>
+          </div>
+
+          <!-- 2차 활동지: 가로세로 위생 낱말 맞추기 (8x8 퍼즐) -->
+          <div id="activity-round-2" class="hidden space-y-5">
+            <div class="border-b border-slate-100 pb-3">
+              <span class="text-xs font-bold bg-emerald-50 text-emerald-800 px-2.5 py-0.5 rounded-full">2차 활동지</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">가로세로 위생 낱말 맞추기 (8×8 위생 용어 퍼즐)</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">아래 가로·세로 열쇠를 보고 흰색 칸에 한글 1글자씩 입력해 주세요.</p>
             </div>
 
-            <div>
-              <label for="sub-contact" class="block text-xs font-bold text-slate-700 mb-1.5">
-                연락처 <span class="text-rose-600">*</span>
-              </label>
-              <input type="tel" id="sub-contact" required placeholder="예: 031-940-0000 또는 010-0000-0000"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <!-- 8x8 격자 -->
+              <div class="lg:col-span-6 flex flex-col items-center">
+                <div id="crossword-grid" class="grid grid-cols-8 gap-1 bg-slate-300 p-1.5 rounded-xl w-full max-w-[360px] aspect-square shadow-inner"></div>
+                <div class="flex flex-wrap justify-center gap-2 mt-4 w-full">
+                  <button type="button" onclick="checkCrossword()"
+                    class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+                    정답 확인 및 저장
+                  </button>
+                  <button type="button" onclick="revealCrosswordHint()"
+                    class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs sm:text-sm font-bold transition">
+                    힌트 보기 (1글자)
+                  </button>
+                  <button type="button" onclick="resetCrossword()"
+                    class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
+                    초기화
+                  </button>
+                </div>
+              </div>
+
+              <!-- 가로·세로 열쇠 -->
+              <div class="lg:col-span-6 space-y-4">
+                <div class="bg-teal-50/70 border border-teal-200 rounded-2xl p-4 space-y-2">
+                  <h4 class="text-sm font-extrabold text-teal-900">가로 열쇠</h4>
+                  <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+                    <li><strong>1번 (4글자):</strong> 익히지 않은 식재료의 세균이 칼·도마·손 등을 통해 조리된 음식으로 옮겨가는 현상</li>
+                    <li><strong>3번 (4글자):</strong> 표시된 보관 방법에 따라 보관했을 때 안전하게 섭취할 수 있는 기한</li>
+                    <li><strong>4번 (3글자):</strong> 오염된 식품 섭취로 인해 발생하는 설사·구토·복통 등의 질환</li>
+                    <li><strong>6번 (4글자):</strong> 냉장(0~10℃)·냉동(-18℃ 이하)·가열 중심온도를 기준에 맞게 유지하는 일</li>
+                  </ul>
+                </div>
+                <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-2">
+                  <h4 class="text-sm font-extrabold text-emerald-900">세로 열쇠</h4>
+                  <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+                    <li><strong>2번 (4글자):</strong> 생채소·과일이나 칼·도마의 세균을 없애기 위해 차아염소산나트륨 희석액에 담가 소독하는 방법</li>
+                    <li><strong>5번 (4글자):</strong> 가열 조리 시 식품의 가장 두꺼운 안쪽 부분의 온도 (육류 75℃ 이상 1분)</li>
+                    <li><strong>7번 (4글자):</strong> 식재료가 부패·변질되지 않도록 정해진 온도와 위치에 맞게 지키는 보관 수칙</li>
+                  </ul>
+                </div>
+                <div id="crossword-result-box" class="hidden rounded-xl p-4 border text-sm font-bold"></div>
+              </div>
             </div>
           </div>
 
-          <!-- 실천 과제 선택 -->
-          <div>
-            <label for="sub-mission" class="block text-xs font-bold text-slate-700 mb-1.5">
-              실천 과제 선택 (1~3차) <span class="text-rose-600">*</span>
-            </label>
-            <select id="sub-mission" required
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
-              <option value="1차">1차 과제: 이름표 콕! 기한 쏙! 안심 식재료 관리 (원료사용·소비기한)</option>
-              <option value="2차">2차 과제: 제자리 쏙! 뚜껑 꽉! 냉장·냉동고 구역 정리 (보관관리·전처리)</option>
-              <option value="3차">3차 과제: 구석구석 반짝! 조리실·보관실 청결 비결 (공정·시설 청결)</option>
-            </select>
+          <!-- 3차 활동지: 조리실 속 숨은 오류 찾기 (SVG 일러스트 7곳) -->
+          <div id="activity-round-3" class="hidden space-y-5">
+            <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold bg-teal-50 text-teal-800 px-2.5 py-0.5 rounded-full">3차 활동지</span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">조리실 속 숨은 오류 찾기 (위생 관리 오류 7가지)</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">아래 조리실 그림에서 위생 기준에 어긋난 7곳을 직접 클릭(터치)해 찾아보세요!</p>
+              </div>
+              <span id="err-counter-badge" class="text-sm font-extrabold px-4 py-1.5 rounded-full bg-teal-700 text-white self-start sm:self-auto">
+                발견 0 / 7
+              </span>
+            </div>
+
+            <!-- 직접 그린 SVG 조리실 일러스트 (viewBox="0 0 800 500") -->
+            <div class="bg-slate-100 border border-slate-300 rounded-2xl p-2 sm:p-3 overflow-hidden">
+              <svg id="kitchen-svg" viewBox="0 0 800 500" class="w-full h-auto rounded-xl bg-white shadow-xs select-none" onclick="handleKitchenSvgMiss(event)">
+                <!-- 배경: 벽면 & 바닥 타일 -->
+                <rect x="0" y="0" width="800" height="340" fill="#f8fafc" />
+                <line x1="0" y1="340" x2="800" y2="340" stroke="#cbd5e1" stroke-width="3" />
+                <rect x="0" y="340" width="800" height="160" fill="#e2e8f0" />
+                <!-- 벽 타일 격자 -->
+                <g stroke="#e2e8f0" stroke-width="1">
+                  <line x1="0" y1="85" x2="800" y2="85" /><line x1="0" y1="170" x2="800" y2="170" /><line x1="0" y1="255" x2="800" y2="255" />
+                  <line x1="160" y1="0" x2="160" y2="340" /><line x1="320" y1="0" x2="320" y2="340" /><line x1="480" y1="0" x2="480" y2="340" /><line x1="640" y1="0" x2="640" y2="340" />
+                </g>
+
+                <!-- 1. 냉장고 (왼쪽) -->
+                <rect x="30" y="70" width="150" height="295" rx="10" fill="#e0f2fe" stroke="#64748b" stroke-width="3" />
+                <line x1="30" y1="185" x2="180" y2="185" stroke="#64748b" stroke-width="3" />
+                <rect x="158" y="110" width="8" height="45" rx="4" fill="#475569" />
+                <rect x="158" y="210" width="8" height="55" rx="4" fill="#475569" />
+                <text x="105" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">업소용 냉장고</text>
+
+                <!-- [오류 2] 냉장고 온도계 15℃ 빨간 경고 -->
+                <g class="svg-error-hotspot" onclick="handleKitchenErrorClick(event, 2)">
+                  <rect x="55" y="115" width="85" height="48" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="3" />
+                  <text x="97" y="135" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">냉장 온도</text>
+                  <text x="97" y="155" text-anchor="middle" font-size="18" font-weight="800" fill="#dc2626">15℃ !</text>
+                </g>
+
+                <!-- [오류 1] 바닥에 바로 놓인 식재료 상자 (냉장고 앞 바닥) -->
+                <g class="svg-error-hotspot" onclick="handleKitchenErrorClick(event, 1)">
+                  <rect x="55" y="385" width="135" height="82" rx="6" fill="#d97706" stroke="#78350f" stroke-width="3" />
+                  <line x1="55" y1="412" x2="190" y2="412" stroke="#78350f" stroke-width="2" />
+                  <text x="122" y="438" text-anchor="middle" font-size="13" font-weight="bold" fill="#fffbeb">식재료 상자</text>
+                  <text x="122" y="456" text-anchor="middle" font-size="11" font-weight="bold" fill="#fef3c7">(바닥에 바로 놓임)</text>
+                </g>
+
+                <!-- 2. 상부장 선반 & [오류 3] 무표시(?) 및 소비기한 경과 양념통 -->
+                <rect x="220" y="55" width="230" height="16" rx="4" fill="#94a3b8" />
+                <g class="svg-error-hotspot" onclick="handleKitchenErrorClick(event, 3)">
+                  <!-- 무표시 통 -->
+                  <rect x="240" y="8" width="52" height="47" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5" />
+                  <rect x="248" y="2" width="36" height="8" rx="2" fill="#854d0e" />
+                  <text x="266" y="38" text-anchor="middle" font-size="20" font-weight="800" fill="#b45309">?</text>
+                  <!-- 소비기한 경과 통 -->
+                  <rect x="310" y="8" width="115" height="47" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5" />
+                  <rect x="342" y="2" width="50" height="8" rx="2" fill="#991b1b" />
+                  <text x="367" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">양념(무표시)</text>
+                  <text x="367" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">2025.08까지</text>
+                </g>
+
+                <!-- 3. 중앙 조리대 -->
+                <rect x="210" y="245" width="280" height="125" rx="6" fill="#cbd5e1" stroke="#64748b" stroke-width="3" />
+                <rect x="205" y="235" width="290" height="18" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5" />
+
+                <!-- [오류 5] 조리원 위생모 밖으로 길게 삐져나온 머리카락 -->
+                <g class="svg-error-hotspot" onclick="handleKitchenErrorClick(event, 5)">
+                  <!-- 몸통/앞치마 -->
+                  <path d="M295 235 L310 175 L390 175 L405 235 Z" fill="#0d9488" stroke="#115e59" stroke-width="2.5" />
+                  <!-- 얼굴 -->
+                  <circle cx="350" cy="145" r="28" fill="#fde68a" stroke="#92400e" stroke-width="2" />
+                  <circle cx="341" cy="142" r="2.5" fill="#1e293b" />
+                  <circle cx="359" cy="142" r="2.5" fill="#1e293b" />
+                  <path d="M342 155 Q350 162 358 155" fill="none" stroke="#92400e" stroke-width="2" />
+                  <!-- 위생모 -->
+                  <path d="M322 132 Q350 92 378 132 Z" fill="#ffffff" stroke="#64748b" stroke-width="2.5" />
+                  <!-- 길게 삐져나온 머리카락 (강조) -->
+                  <path d="M322 130 Q300 155 305 190" fill="none" stroke="#1e293b" stroke-width="6" stroke-linecap="round" />
+                  <path d="M378 130 Q402 155 396 192" fill="none" stroke="#1e293b" stroke-width="6" stroke-linecap="round" />
+                  <path d="M332 126 Q345 142 338 148" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round" />
+                </g>
+
+                <!-- [오류 4] 한 도마 위에 생고기와 채소 함께 올려둠 -->
+                <g class="svg-error-hotspot" onclick="handleKitchenErrorClick(event, 4)">
+                  <rect x="245" y="220" width="180" height="32" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2.5" />
+                  <!-- 생고기 -->
+                  <ellipse cx="292" cy="233" rx="30" ry="11" fill="#ef4444" stroke="#991b1b" stroke-width="2" />
+                  <text x="292" y="237" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">생고기</text>
+                  <!-- 채소 -->
+                  <ellipse cx="378" cy="233" rx="30" ry="11" fill="#22c55e" stroke="#15803d" stroke-width="2" />
+                  <text x="378" y="237" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">생채소</text>
+                  <!-- 칼 -->
+                  <rect x="328" y="213" width="16" height="24" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="1.5" />
+                </g>
+
+                <!-- 4. 오른쪽 싱크대 -->
+                <rect x="520" y="245" width="245" height="125" rx="6" fill="#cbd5e1" stroke="#64748b" stroke-width="3" />
+                <rect x="515" y="235" width="255" height="18" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5" />
+                <!-- 수도꼭지 -->
+                <path d="M645 235 L645 190 Q645 175 628 175 L622 175" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+
+                <!-- [오류 6] 싱크대 물기 고인 곳에 행주·수세미 함께 방치 -->
+                <g class="svg-error-hotspot" onclick="handleKitchenErrorClick(event, 6)">
+                  <!-- 물웅덩이 -->
+                  <ellipse cx="620" cy="240" rx="75" ry="14" fill="#38bdf8" opacity="0.55" />
+                  <!-- 젖은 행주 -->
+                  <rect x="562" y="218" width="58" height="24" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="2" />
+                  <text x="591" y="234" text-anchor="middle" font-size="10" font-weight="bold" fill="#713f12">행주</text>
+                  <!-- 수세미 -->
+                  <rect x="615" y="222" width="54" height="22" rx="6" fill="#4ade80" stroke="#166534" stroke-width="2" />
+                  <text x="642" y="237" text-anchor="middle" font-size="10" font-weight="bold" fill="#14532d">수세미</text>
+                </g>
+
+                <!-- [오류 7] 뚜껑이 활짝 열려 날파리가 꼬인 음식물 쓰레기통 -->
+                <g class="svg-error-hotspot" onclick="handleKitchenErrorClick(event, 7)">
+                  <!-- 쓰레기통 본체 -->
+                  <path d="M620 390 L720 390 L710 475 L630 475 Z" fill="#64748b" stroke="#334155" stroke-width="3" />
+                  <!-- 활짝 열린 뚜껑 -->
+                  <path d="M720 390 L768 355" stroke="#334155" stroke-width="7" stroke-linecap="round" />
+                  <!-- 음식물 찌꺼기 -->
+                  <ellipse cx="670" cy="390" rx="44" ry="10" fill="#a16207" />
+                  <text x="670" y="438" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">음식물</text>
+                  <text x="670" y="454" text-anchor="middle" font-size="11" font-weight="bold" fill="#fde047">쓰레기통</text>
+                  <!-- 날파리 -->
+                  <circle cx="645" cy="364" r="3" fill="#0f172a" />
+                  <circle cx="672" cy="355" r="3" fill="#0f172a" />
+                  <circle cx="696" cy="368" r="3" fill="#0f172a" />
+                </g>
+
+                <!-- 발견된 마커가 그려질 레이어 -->
+                <g id="kitchen-markers-layer"></g>
+              </svg>
+            </div>
+
+            <!-- 발견 목록 & 저장 버튼 -->
+            <div class="space-y-3">
+              <div id="kitchen-found-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+              <div class="flex flex-wrap gap-2.5 pt-2">
+                <button type="button" onclick="saveHiddenErrorsResult()"
+                  class="px-6 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-extrabold shadow-sm transition">
+                  찾은 결과 저장하기
+                </button>
+                <button type="button" onclick="resetHiddenErrors()"
+                  class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+                  처음부터 다시 찾기
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- (B) 실천 기록지 제출 영역 (PDF·사진 자동 변환) -->
+        <div id="mission-sub-record" class="hidden max-w-4xl mx-auto bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-6">
+          <div class="border-b border-slate-100 pb-4">
+            <span id="rec-round-badge" class="text-xs font-bold text-teal-800 bg-teal-50 px-2.5 py-1 rounded-full">1차 실천 기록지</span>
+            <h3 id="rec-round-title" class="text-xl font-extrabold text-slate-900 mt-2"></h3>
+            <p id="rec-round-desc" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
           </div>
 
-          <!-- 따라 하기 비결 & 위생 다짐 -->
-          <div class="space-y-4">
+          <form id="submit-form" onsubmit="handleSubmission(event)" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sub-agency-type" class="block text-xs font-bold text-slate-700 mb-1.5">급식소 유형 <span class="text-rose-600">*</span></label>
+                <select id="sub-agency-type" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+                  <option value="어린이급식소">어린이급식소</option>
+                  <option value="사회복지급식소">사회복지급식소</option>
+                </select>
+              </div>
+              <div>
+                <label for="sub-agency-name" class="block text-xs font-bold text-slate-700 mb-1.5">
+                  기관명 (공유관 공개) <span class="text-rose-600">*</span>
+                </label>
+                <input type="text" id="sub-agency-name" list="registered-agencies-datalist" required
+                  placeholder="예: 파주햇살어린이집"
+                  oninput="autoSelectTypeByAgency(this.value)"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                <datalist id="registered-agencies-datalist"></datalist>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sub-manager" class="block text-xs font-bold text-slate-700 mb-1.5">담당자명 <span class="text-rose-600">*</span></label>
+                <input type="text" id="sub-manager" required placeholder="예: 김파주"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              </div>
+              <div>
+                <label for="sub-contact" class="block text-xs font-bold text-slate-700 mb-1.5">연락처 <span class="text-rose-600">*</span></label>
+                <input type="tel" id="sub-contact" required placeholder="예: 031-940-0000"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              </div>
+            </div>
+
             <div>
-              <label for="sub-tip-title" class="block text-xs font-bold text-slate-700 mb-1.5">
-                따라 하기 비결 한 줄 제목 <span class="text-rose-600">*</span>
-              </label>
-              <input type="text" id="sub-tip-title" required maxlength="60"
+              <label for="sub-tip-title" class="block text-xs font-bold text-slate-700 mb-1.5">따라 하기 비결 한 줄 <span class="text-rose-600">*</span></label>
+              <input type="text" id="sub-tip-title" required maxlength="80"
                 placeholder="예: 색깔 집게와 방수 이름표로 소비기한 임박 식재료 3초 구분하기"
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
             </div>
 
             <div>
-              <label for="sub-pledge" class="block text-xs font-bold text-slate-700 mb-1.5">
-                우리 기관 위생 다짐 <span class="text-rose-600">*</span>
-              </label>
-              <input type="text" id="sub-pledge" required maxlength="100"
+              <label for="sub-pledge" class="block text-xs font-bold text-slate-700 mb-1.5">우리 기관 위생 다짐 <span class="text-rose-600">*</span></label>
+              <input type="text" id="sub-pledge" required maxlength="120"
                 placeholder="예: 개봉한 모든 식재료에 이름표와 개봉일을 꼭 붙이고 매주 확인하겠습니다!"
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
             </div>
-          </div>
 
-          <!-- 파일 업로드 (PDF, JPG, PNG 다중 선택) -->
-          <div class="space-y-3">
-            <label class="block text-xs font-bold text-slate-700">
-              활동지 파일 업로드 (PDF 최대 3페이지 / JPG·PNG 최대 3장) <span class="text-rose-600">*</span>
-            </label>
+            <!-- 파일 업로드 -->
+            <div class="space-y-3">
+              <label class="block text-xs font-bold text-slate-700">
+                실천 기록지 파일 업로드 (PDF 최대 3페이지 / JPG·PNG 최대 3장) <span class="text-rose-600">*</span>
+              </label>
 
-            <div id="drop-zone"
-              class="border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center bg-slate-50 hover:bg-slate-100/70 transition cursor-pointer"
-              onclick="document.getElementById('sub-file-input').click()">
-              <input type="file" id="sub-file-input" accept=".pdf,image/jpeg,image/png,image/jpg" multiple class="hidden"
-                onchange="handleFileUpload(event)" />
-              <div class="w-12 h-12 mx-auto rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center mb-3">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                </svg>
+              <div id="drop-zone"
+                class="border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center bg-slate-50 hover:bg-slate-100/70 transition cursor-pointer"
+                onclick="document.getElementById('sub-file-input').click()">
+                <input type="file" id="sub-file-input" accept=".pdf,image/jpeg,image/png,image/jpg" multiple class="hidden"
+                  onchange="handleFileUpload(event)" />
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center mb-3">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                  </svg>
+                </div>
+                <p class="text-sm font-bold text-slate-800">여기를 클릭하거나 파일을 끌어다 놓으세요</p>
+                <p class="text-xs text-slate-500 mt-1">PDF(최대 3페이지) 또는 JPG·PNG(최대 3장) · 가로 최대 800px JPEG로 자동 압축·변환됩니다</p>
               </div>
-              <p class="text-sm font-bold text-slate-800">여기를 클릭하거나 파일을 끌어다 놓으세요</p>
-              <p class="text-xs text-slate-500 mt-1">
-                PDF(최대 3페이지) 또는 JPG·PNG(최대 3장) · 가로 최대 800px JPEG로 자동 압축·변환됩니다
-              </p>
-            </div>
 
-            <!-- 변환 진행 상태 표시 -->
-            <div id="convert-progress" class="hidden bg-teal-50 border border-teal-200 rounded-xl p-3.5 flex items-center gap-3">
-              <div class="w-5 h-5 border-2 border-teal-600 border-t-transparent rounded-full animate-spin shrink-0"></div>
-              <p id="convert-progress-text" class="text-xs sm:text-sm font-bold text-teal-800">파일을 이미지로 변환하는 중입니다...</p>
-            </div>
-
-            <!-- 변환된 이미지 미리보기 -->
-            <div id="converted-preview-area" class="hidden space-y-2.5 bg-slate-50 border border-slate-200 rounded-2xl p-4">
-              <div class="flex items-center justify-between">
-                <p id="converted-summary" class="text-xs font-bold text-teal-700"></p>
-                <button type="button" onclick="clearUploadedFiles()" class="text-xs font-bold text-rose-600 hover:underline">
-                  파일 다시 선택
-                </button>
+              <div id="convert-progress" class="hidden bg-teal-50 border border-teal-200 rounded-xl p-3.5 flex items-center gap-3">
+                <div class="w-5 h-5 border-2 border-teal-600 border-t-transparent rounded-full animate-spin shrink-0"></div>
+                <p id="convert-progress-text" class="text-xs sm:text-sm font-bold text-teal-800">파일을 이미지로 변환하는 중입니다...</p>
               </div>
-              <div id="converted-thumbnails" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
-            </div>
-          </div>
 
-          <!-- 제출 버튼 -->
-          <div class="pt-2">
-            <button type="submit" id="btn-submit-activity"
+              <div id="converted-preview-area" class="hidden space-y-2.5 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                <div class="flex items-center justify-between">
+                  <p id="converted-summary" class="text-xs font-bold text-teal-700"></p>
+                  <button type="button" onclick="clearUploadedFiles()" class="text-xs font-bold text-rose-600 hover:underline">파일 다시 선택</button>
+                </div>
+                <div id="converted-thumbnails" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+              </div>
+            </div>
+
+            <button type="submit"
               class="w-full py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base shadow-sm transition">
-              활동지 제출하기 (승인 대기 접수)
+              실천 기록지 제출하기 (승인 대기 접수)
             </button>
-          </div>
-        </form>
+          </form>
+        </div>
       </div>
     </section>
 
     <!-- ================================================================ -->
-    <!-- 3. 우수사례 온라인 공유관 -->
+    <!-- 3. 우수사례 온라인 공유관 (오픈일 연동) -->
     <!-- ================================================================ -->
     <section id="view-gallery" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-extrabold text-slate-900">우수사례 온라인 공유관</h2>
-            <p class="text-xs text-slate-500 mt-0.5">센터 승인을 완료한 관내 급식소의 위생 실천 우수사례를 확인해 보세요.</p>
-          </div>
-          <div class="relative w-full sm:w-72">
-            <input type="text" id="gallery-search" oninput="renderGallery()" placeholder="기관명 또는 비결 키워드 검색"
-              class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
-            </svg>
-          </div>
-        </div>
-
-        <div class="flex flex-col lg:flex-row gap-3 pt-2 border-t border-slate-100">
-          <!-- 급식소 유형 필터 -->
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-xs font-bold text-slate-500 mr-1">유형:</span>
-            <button type="button" data-gtype="전체" onclick="setGalleryType('전체')" class="gtype-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white">전체</button>
-            <button type="button" data-gtype="어린이급식소" onclick="setGalleryType('어린이급식소')" class="gtype-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">어린이급식소</button>
-            <button type="button" data-gtype="사회복지급식소" onclick="setGalleryType('사회복지급식소')" class="gtype-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">사회복지급식소</button>
-          </div>
-
-          <!-- 과제 필터 -->
-          <div class="flex flex-wrap items-center gap-1.5 lg:ml-auto">
-            <span class="text-xs font-bold text-slate-500 mr-1">과제:</span>
-            <button type="button" data-gmission="전체" onclick="setGalleryMission('전체')" class="gmission-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white">전체</button>
-            <button type="button" data-gmission="1차" onclick="setGalleryMission('1차')" class="gmission-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">1차 식재료</button>
-            <button type="button" data-gmission="2차" onclick="setGalleryMission('2차')" class="gmission-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">2차 냉장고</button>
-            <button type="button" data-gmission="3차" onclick="setGalleryMission('3차')" class="gmission-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">3차 청결</button>
-          </div>
-        </div>
+      <!-- 오픈 전 예정 안내 화면 -->
+      <div id="gallery-locked-box" class="hidden bg-white rounded-3xl border-2 border-dashed border-teal-300 p-10 sm:p-14 text-center space-y-4">
+        <span id="gallery-dday-badge" class="inline-block px-4 py-1.5 rounded-full bg-teal-700 text-white text-sm font-extrabold">D-0</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">우수사례 온라인 공유관 오픈 예정 안내</h2>
+        <p id="gallery-open-date-text" class="text-sm sm:text-base font-bold text-teal-700"></p>
+        <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
+          오픈일에 맞춰 센터 승인을 완료한 관내 급식소의 우수사례가 일괄 공개됩니다.
+        </p>
       </div>
 
-      <!-- 사례 카드 그리드 -->
-      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <!-- 오픈 후 공유관 화면 -->
+      <div id="gallery-open-area" class="space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">우수사례 온라인 공유관</h2>
+              <p class="text-xs text-slate-500 mt-0.5">센터 승인을 완료한 관내 급식소의 차수별 위생 실천 우수사례를 확인해 보세요.</p>
+            </div>
+            <div class="relative w-full sm:w-72">
+              <input type="text" id="gallery-search" oninput="renderGallery()" placeholder="기관명 또는 비결 키워드 검색"
+                class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="flex flex-col lg:flex-row gap-3 pt-2 border-t border-slate-100">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-bold text-slate-500 mr-1">유형:</span>
+              <button type="button" data-gtype="전체" onclick="setGalleryType('전체')" class="gtype-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white">전체</button>
+              <button type="button" data-gtype="어린이급식소" onclick="setGalleryType('어린이급식소')" class="gtype-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">어린이급식소</button>
+              <button type="button" data-gtype="사회복지급식소" onclick="setGalleryType('사회복지급식소')" class="gtype-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">사회복지급식소</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 lg:ml-auto">
+              <span class="text-xs font-bold text-slate-500 mr-1">차수:</span>
+              <button type="button" data-gmission="전체" onclick="setGalleryMission('전체')" class="gmission-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white">전체</button>
+              <button type="button" data-gmission="1차" onclick="setGalleryMission('1차')" class="gmission-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">1차 식재료</button>
+              <button type="button" data-gmission="2차" onclick="setGalleryMission('2차')" class="gmission-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">2차 냉장고</button>
+              <button type="button" data-gmission="3차" onclick="setGalleryMission('3차')" class="gmission-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">3차 청결</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
     </section>
 
     <!-- ================================================================ -->
-    <!-- 4. 기관별 온라인 투표 -->
+    <!-- 4. 기관별 온라인 투표 (투표 기간 연동) -->
     <!-- ================================================================ -->
     <section id="view-vote" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
-        <div>
-          <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">기관당 1회 투표 가능 · 본인 기관 사례 투표 불가</span>
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-2">기관별 온라인 투표</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
-            센터에서 발급한 기관별 고유 인증번호(예: PJ-2027-1001)를 입력하여 인증 후 투표해 주세요.
-          </p>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-2.5 max-w-xl">
-          <input type="text" id="vote-auth-input" placeholder="고유 인증번호 입력 (예: PJ-2027-1001)"
-            onkeydown="if(event.key==='Enter') verifyAgencyCode()"
-            class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm font-bold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-teal-500" />
-          <button type="button" onclick="verifyAgencyCode()"
-            class="px-6 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold transition shrink-0">
-            인증번호 확인
-          </button>
-        </div>
-
-        <!-- 테스트 편의: 미투표 인증번호 힌트 (데이터가 있을 때만 표시) -->
-        <div id="vote-demo-hint" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600"></div>
-
-        <!-- 인증 상태 결과 박스 -->
-        <div id="vote-auth-status" class="hidden rounded-xl p-4 border text-sm"></div>
+      <!-- 투표 기간 외 안내 화면 -->
+      <div id="vote-locked-box" class="hidden bg-white rounded-3xl border-2 border-dashed border-slate-300 p-10 sm:p-14 text-center space-y-3">
+        <span id="vote-locked-badge" class="inline-block px-4 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-extrabold">투표 예정</span>
+        <h2 id="vote-locked-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">온라인 투표 기간이 아닙니다</h2>
+        <p id="vote-locked-period" class="text-sm sm:text-base font-bold text-teal-700"></p>
       </div>
 
-      <!-- 2단계: 인증 성공 시 투표 대상 사례 목록 -->
-      <div id="vote-candidates-section" class="hidden space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h3 class="text-base font-extrabold text-slate-900 border-l-4 border-emerald-600 pl-3">
-            가장 따라 해보고 싶은 사례 1곳을 선택해 주세요
-          </h3>
-          <span class="text-xs text-slate-500">※ 본인 기관이 제출한 사례는 선택이 자동 비활성화됩니다.</span>
+      <!-- 투표 진행 중 화면 -->
+      <div id="vote-open-area" class="space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-extrabold text-white bg-emerald-600 px-3 py-1 rounded-full">투표 진행 중</span>
+            <span id="vote-active-period-text" class="text-xs font-bold text-teal-800 bg-teal-50 px-3 py-1 rounded-full"></span>
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">기관별 온라인 투표</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              센터에서 발급받은 기관별 고유 인증번호(PJ-2027-XXXX)로 인증 후, 본인 기관을 제외한 우수사례 1곳에 투표해 주세요.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5 max-w-xl">
+            <input type="text" id="vote-auth-input" placeholder="고유 인증번호 입력 (예: PJ-2027-1003)"
+              onkeydown="if(event.key==='Enter') verifyAgencyCode()"
+              class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm font-bold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <button type="button" onclick="verifyAgencyCode()"
+              class="px-6 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold transition shrink-0">
+              인증번호 확인
+            </button>
+          </div>
+
+          <div id="vote-demo-hint" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600"></div>
+          <div id="vote-auth-status" class="hidden rounded-xl p-4 border text-sm"></div>
         </div>
-        <div id="vote-candidates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <div id="vote-candidates-section" class="hidden space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-slate-900 border-l-4 border-emerald-600 pl-3">
+              가장 따라 해보고 싶은 사례 1곳을 선택해 주세요
+            </h3>
+            <span class="text-xs text-slate-500">※ 본인 기관이 제출한 사례는 선택이 자동 차단됩니다.</span>
+          </div>
+          <div id="vote-candidates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
       </div>
     </section>
 
@@ -428,7 +691,7 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">투표 결과 및 우수사례</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">실시간 득표 순위가 자동 집계됩니다. 카드를 클릭하면 활동지 상세 이미지를 볼 수 있습니다.</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">유형별 실시간 순위(최우수 1 · 우수 2 · 장려 3)와 차수별 참여 현황을 확인하세요.</p>
         </div>
         <div class="flex gap-1.5 bg-slate-100 p-1 rounded-xl shrink-0">
           <button type="button" data-rtab="전체" onclick="setResultTab('전체')" class="rtab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-teal-700 text-white">전체</button>
@@ -437,7 +700,10 @@
         </div>
       </div>
 
-      <!-- 상위 수상 예정 하이라이트 (최우수 1, 우수 2~3, 장려 4~6) -->
+      <!-- 차수별 참여 현황 요약 -->
+      <div id="results-round-summary" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+
+      <!-- 상위 수상 예정 하이라이트 -->
       <div class="space-y-3">
         <h3 class="text-base font-extrabold text-slate-900 border-l-4 border-amber-500 pl-3">수상 예정 우수사례 (최우수 1위 · 우수 2~3위 · 장려 4~6위)</h3>
         <div id="results-highlight-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -466,15 +732,13 @@
         </div>
         <div>
           <h2 class="text-lg font-extrabold text-slate-900">센터 관리자 전용 로그인</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            제출 사례 승인, 인증번호 발급, 엑셀 다운로드 및 데이터 관리를 위해 로그인해 주세요.
-          </p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">운영 일정 설정, 제출 사례 승인, 활동지 현황 및 엑셀 관리를 위해 로그인해 주세요.</p>
           <p class="text-xs font-bold text-teal-800 bg-teal-50 border border-teal-200 rounded-lg py-1.5 px-3 mt-2 inline-block">
             아이디: pajuadmin / 비밀번호: 2027
           </p>
         </div>
         <div class="space-y-2.5 pt-1 text-left">
-          <input type="text" id="admin-id-input" placeholder="관리자 아이디"
+          <input type="text" id="admin-id-input" placeholder="관리자 아이디" value="pajuadmin"
             onkeydown="if(event.key==='Enter') document.getElementById('admin-pw-input').focus()"
             class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
           <input type="password" id="admin-pw-input" placeholder="비밀번호"
@@ -490,45 +754,194 @@
 
       <!-- 관리자 대시보드 -->
       <div id="admin-panel" class="hidden space-y-6">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <span class="text-xs font-bold text-teal-800 bg-teal-50 px-2.5 py-0.5 rounded-full">센터 관리자 모드 (pajuadmin)</span>
             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">위생더하기 온라인 공유관 통합 관리</h2>
           </div>
-          <button type="button" onclick="handleAdminLogout()"
-            class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs sm:text-sm font-bold transition self-start sm:self-auto">
-            로그아웃
-          </button>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportExcelWorkbook()"
+              class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              엑셀(.xlsx) 다운로드
+            </button>
+            <button type="button" onclick="backupDataJson()"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition">
+              JSON 백업
+            </button>
+            <button type="button" onclick="document.getElementById('json-restore-input').click()"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition">
+              JSON 복원
+            </button>
+            <input type="file" id="json-restore-input" accept=".json" class="hidden" onchange="restoreDataJson(event)" />
+            <button type="button" onclick="resetAllData()"
+              class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold transition">
+              전체 초기화
+            </button>
+            <button type="button" onclick="handleAdminLogout()"
+              class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition">
+              로그아웃
+            </button>
+          </div>
         </div>
 
-        <!-- 관리자 3개 탭 -->
+        <!-- 관리자 4개 탭 -->
         <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-xs">
-          <button type="button" data-atab="submissions" onclick="switchAdminTab('submissions')"
+          <button type="button" data-atab="schedule" onclick="switchAdminTab('schedule')"
             class="atab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-teal-700 text-white">
-            제출 사례 승인 관리 <span id="badge-pending-count" class="ml-1 px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[11px]">0</span>
+            1. 운영 일정 설정
+          </button>
+          <button type="button" data-atab="submissions" onclick="switchAdminTab('submissions')"
+            class="atab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100">
+            2. 제출 자료 승인 관리 <span id="badge-pending-count" class="ml-1 px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[11px]">0</span>
+          </button>
+          <button type="button" data-atab="activities" onclick="switchAdminTab('activities')"
+            class="atab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100">
+            3. 활동지 참여 현황
           </button>
           <button type="button" data-atab="codes" onclick="switchAdminTab('codes')"
             class="atab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100">
-            인증번호 발급 및 관리
-          </button>
-          <button type="button" data-atab="data" onclick="switchAdminTab('data')"
-            class="atab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100">
-            결과 집계 및 데이터 관리
+            4. 인증번호 및 투표 관리
           </button>
         </div>
 
-        <!-- 탭 1: 제출 사례 승인 관리 -->
-        <div id="admin-tab-submissions" class="space-y-4">
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-sfilter="all" onclick="setSubStatusFilter('all')" class="sfilter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white">전체</button>
-            <button type="button" data-sfilter="pending" onclick="setSubStatusFilter('pending')" class="sfilter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">승인대기</button>
-            <button type="button" data-sfilter="approved" onclick="setSubStatusFilter('approved')" class="sfilter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">승인완료</button>
-            <button type="button" data-sfilter="rejected" onclick="setSubStatusFilter('rejected')" class="sfilter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">반려</button>
+        <!-- 관리자 탭 1: 운영 일정 설정 -->
+        <div id="admin-tab-schedule" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">차수별 미션 · 공유관 오픈 · 온라인 투표 일정 설정</h3>
+              <p class="text-xs text-slate-500 mt-0.5">설정한 날짜는 저장 즉시 홈 화면, 활동지 제출, 공유관, 투표 화면에 자동 반영됩니다.</p>
+            </div>
+            <!-- 원클릭 프리셋 3종 -->
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="applySchedulePreset('openAll')"
+                class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold transition">
+                전체 기간 즉시 열기(시연용)
+              </button>
+              <button type="button" onclick="applySchedulePreset('staged')"
+                class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-bold transition">
+                오픈 전/단계별 미리보기
+              </button>
+              <button type="button" onclick="applySchedulePreset('regular2027')"
+                class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-bold transition">
+                2027년 정규 일정 적용
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- 1~3차 미션 일정 -->
+            <div class="space-y-4">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <p class="text-xs font-extrabold text-teal-800">1차 미션 (위생 지식 퀴즈 + 안심 식재료 관리)</p>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">시작일</label>
+                    <input type="date" id="sch-m1-start" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">종료일</label>
+                    <input type="date" id="sch-m1-end" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <p class="text-xs font-extrabold text-teal-800">2차 미션 (가로세로 퍼즐 + 냉장고·교차오염 예방)</p>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">시작일</label>
+                    <input type="date" id="sch-m2-start" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">종료일</label>
+                    <input type="date" id="sch-m2-end" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <p class="text-xs font-extrabold text-teal-800">3차 미션 (숨은 오류 찾기 + 조리실 청결 비결)</p>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">시작일</label>
+                    <input type="date" id="sch-m3-start" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">종료일</label>
+                    <input type="date" id="sch-m3-end" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 공유관 오픈일 & 투표 기간 -->
+            <div class="space-y-4">
+              <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
+                <p class="text-xs font-extrabold text-emerald-900">우수사례 온라인 공유관 오픈일</p>
+                <p class="text-[11px] text-emerald-800">오픈일 이전에는 공유관 화면에 '오픈 예정 안내 및 D-Day'가 표시됩니다.</p>
+                <input type="date" id="sch-gallery-open" class="w-full px-3 py-2 rounded-lg border border-emerald-300 text-sm bg-white" />
+              </div>
+
+              <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200 space-y-2.5">
+                <p class="text-xs font-extrabold text-teal-900">기관별 온라인 투표 기간</p>
+                <p class="text-[11px] text-teal-800">투표 기간 내에만 인증번호 입력 및 온라인 투표가 활성화됩니다.</p>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">투표 시작일</label>
+                    <input type="date" id="sch-vote-start" class="w-full px-3 py-2 rounded-lg border border-teal-300 text-sm bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">투표 종료일</label>
+                    <input type="date" id="sch-vote-end" class="w-full px-3 py-2 rounded-lg border border-teal-300 text-sm bg-white" />
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" onclick="saveScheduleSettings()"
+                class="w-full py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-extrabold shadow-sm transition">
+                운영 일정 저장 및 즉시 반영
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 관리자 탭 2: 제출 자료 승인 관리 -->
+        <div id="admin-tab-submissions" class="hidden space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-sfilter="all" onclick="setSubStatusFilter('all')" class="sfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white">전체 상태</button>
+              <button type="button" data-sfilter="pending" onclick="setSubStatusFilter('pending')" class="sfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">승인 대기</button>
+              <button type="button" data-sfilter="approved" onclick="setSubStatusFilter('approved')" class="sfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">승인 완료</button>
+              <button type="button" data-sfilter="rejected" onclick="setSubStatusFilter('rejected')" class="sfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">반려</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-srfilter="전체" onclick="setSubRoundFilter('전체')" class="srfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white">전체 차수</button>
+              <button type="button" data-srfilter="1차" onclick="setSubRoundFilter('1차')" class="srfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">1차</button>
+              <button type="button" data-srfilter="2차" onclick="setSubRoundFilter('2차')" class="srfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">2차</button>
+              <button type="button" data-srfilter="3차" onclick="setSubRoundFilter('3차')" class="srfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">3차</button>
+            </div>
           </div>
           <div id="admin-submissions-list" class="space-y-4"></div>
         </div>
 
-        <!-- 탭 2: 인증번호 발급 및 관리 -->
+        <!-- 관리자 탭 3: 활동지 참여 현황 -->
+        <div id="admin-tab-activities" class="hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-xs overflow-x-auto">
+          <h3 class="text-sm font-extrabold text-slate-900 border-l-4 border-teal-600 pl-2.5 mb-3">1·2·3차 활동지 참여 현황</h3>
+          <table class="w-full text-sm text-left border-collapse min-w-[600px]">
+            <thead>
+              <tr class="bg-slate-50 border-y border-slate-200 text-xs text-slate-600">
+                <th class="py-2.5 px-3">참여 일시</th>
+                <th class="py-2.5 px-3">차수 / 활동지명</th>
+                <th class="py-2.5 px-3">기관명</th>
+                <th class="py-2.5 px-3">급식소 유형</th>
+                <th class="py-2.5 px-3 text-center">점수 / 결과</th>
+              </tr>
+            </thead>
+            <tbody id="admin-activities-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+
+        <!-- 관리자 탭 4: 인증번호 및 투표 관리 -->
         <div id="admin-tab-codes" class="hidden space-y-5">
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
             <h3 class="text-sm font-extrabold text-slate-900 border-l-4 border-teal-600 pl-2.5">고유 인증번호 자동 발급 (PJ-2027-XXXX)</h3>
@@ -548,6 +961,7 @@
           </div>
 
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs overflow-x-auto">
+            <h3 class="text-sm font-extrabold text-slate-900 border-l-4 border-teal-600 pl-2.5 mb-3">발급된 인증번호 목록</h3>
             <table class="w-full text-sm text-left border-collapse min-w-[600px]">
               <thead>
                 <tr class="bg-slate-50 border-y border-slate-200 text-xs text-slate-600">
@@ -561,50 +975,9 @@
               <tbody id="admin-codes-tbody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
-        </div>
 
-        <!-- 탭 3: 결과 집계 및 데이터 관리 -->
-        <div id="admin-tab-data" class="hidden space-y-5">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <!-- 엑셀 다운로드 -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
-              <h3 class="text-sm font-extrabold text-slate-900 border-l-4 border-emerald-600 pl-2.5">엑셀(.xlsx) 통합 다운로드</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                3개 시트(1. 투표결과 요약, 2. 제출사례 전체목록, 3. 인증번호 및 투표이력)가 포함된 엑셀 파일을 즉시 생성해 다운로드합니다.
-              </p>
-              <button type="button" onclick="exportExcelWorkbook()"
-                class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-sm transition">
-                엑셀(.xlsx) 파일 다운로드
-              </button>
-            </div>
-
-            <!-- JSON 백업 / 복원 / 초기화 -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
-              <h3 class="text-sm font-extrabold text-slate-900 border-l-4 border-teal-600 pl-2.5">브라우저 데이터 백업 · 복원 · 초기화</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                단독 실행 환경에서 다른 PC로 데이터를 옮기거나 안전하게 보관할 수 있습니다.
-              </p>
-              <div class="grid grid-cols-3 gap-2 pt-1">
-                <button type="button" onclick="backupDataJson()"
-                  class="py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition">
-                  JSON 백업
-                </button>
-                <button type="button" onclick="document.getElementById('json-restore-input').click()"
-                  class="py-2.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition">
-                  JSON 복원
-                </button>
-                <button type="button" onclick="resetAllData()"
-                  class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
-                  전체 초기화
-                </button>
-                <input type="file" id="json-restore-input" accept=".json" class="hidden" onchange="restoreDataJson(event)" />
-              </div>
-            </div>
-          </div>
-
-          <!-- 실시간 투표 이력 테이블 -->
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs overflow-x-auto">
-            <h3 class="text-sm font-extrabold text-slate-900 border-l-4 border-teal-600 pl-2.5 mb-3">기관별 투표 이력</h3>
+            <h3 class="text-sm font-extrabold text-slate-900 border-l-4 border-emerald-600 pl-2.5 mb-3">기관별 투표 이력</h3>
             <table class="w-full text-sm text-left border-collapse min-w-[600px]">
               <thead>
                 <tr class="bg-slate-50 border-y border-slate-200 text-xs text-slate-600">
@@ -629,9 +1002,9 @@
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
         <span>메인</span>
       </button>
-      <button type="button" data-mnav="submit" onclick="switchView('submit')" class="m-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
-        <span>제출</span>
+      <button type="button" data-mnav="mission" onclick="switchView('mission')" class="m-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
+        <span>미션</span>
       </button>
       <button type="button" data-mnav="gallery" onclick="switchView('gallery')" class="m-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
@@ -663,7 +1036,6 @@
       </div>
 
       <div class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- 이미지 뷰어 -->
         <div class="lg:col-span-7 flex flex-col gap-3">
           <div class="bg-slate-100 rounded-xl border border-slate-200 p-2 overflow-auto max-h-[58vh] flex items-center justify-center">
             <img id="detail-image" alt="활동지 이미지" class="transition-transform duration-200 origin-top rounded-lg shadow-xs bg-white max-w-full" />
@@ -671,14 +1043,10 @@
           <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
             <div class="flex items-center gap-2">
               <button type="button" id="btn-prev-page" onclick="changeDetailPage(-1)"
-                class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-40">
-                이전
-              </button>
+                class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-40">이전</button>
               <span id="detail-page-indicator" class="text-xs font-bold text-slate-700">1 / 1</span>
               <button type="button" id="btn-next-page" onclick="changeDetailPage(1)"
-                class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-40">
-                다음
-              </button>
+                class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-40">다음</button>
             </div>
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="zoomDetailImage(-0.2)" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">축소 -</button>
@@ -688,19 +1056,16 @@
           </div>
         </div>
 
-        <!-- 텍스트 정보 -->
         <div class="lg:col-span-5 flex flex-col justify-between gap-4">
           <div class="space-y-4">
             <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
               <p class="text-xs font-bold text-emerald-800 mb-1">따라 하기 비결</p>
               <p id="detail-tip-title" class="text-sm sm:text-base font-extrabold text-slate-900"></p>
             </div>
-
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
               <p class="text-xs font-bold text-teal-800 mb-1">우리 기관 위생 다짐</p>
               <p id="detail-pledge" class="text-sm font-semibold text-slate-800"></p>
             </div>
-
             <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl p-3.5">
               <span class="text-xs font-bold text-slate-500">현재 실시간 득표수</span>
               <span id="detail-votes" class="text-lg font-extrabold text-emerald-700">0표</span>
@@ -734,38 +1099,200 @@
   <!-- 하단 토스트 알림 -->
   <div id="toast" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-bold text-center max-w-[90vw]"></div>
 
-  <!-- ==================== 순수 클라이언트(localStorage) 앱 로직 ==================== -->
+  <!-- ==================== 순수 클라이언트(localStorage) 앱 스크립트 ==================== -->
   <script>
-    // PDF.js 워커 설정
     if (window.pdfjsLib) {
       window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    // ==================== 1. 상수 및 저장소 키 ====================
-    const STORAGE_KEY = 'paju_hygiene_plus_2027_store_v1';
-    const ADMIN_SESSION_KEY = 'paju_hygiene_plus_2027_admin_logged_in';
+    // ==================== 1. 상수 및 기본 데이터 ====================
+    const STORAGE_KEY = 'paju_hygiene_plus_2027_v2';
+    const ADMIN_SESSION_KEY = 'paju_hygiene_plus_2027_admin_v2';
 
     const MISSIONS = {
-      '1차': { id: '1차', short: '1차 안심 식재료', full: '1차 과제: 이름표 콕! 기한 쏙! 안심 식재료 관리', color: '#0f766e' },
-      '2차': { id: '2차', short: '2차 냉장·냉동고', full: '2차 과제: 제자리 쏙! 뚜껑 꽉! 냉장·냉동고 구역 정리', color: '#059669' },
-      '3차': { id: '3차', short: '3차 조리실 청결', full: '3차 과제: 구석구석 반짝! 조리실·보관실 청결 비결', color: '#0d9488' }
+      '1차': {
+        id: '1차',
+        label: '1차 미션',
+        activityTitle: '위생 지식 한판승부!',
+        activityDesc: '온라인 위생 지식 퀴즈 7문항',
+        recordTitle: '이름표 콕! 기한 쏙! 안심 식재료 관리',
+        recordDesc: '무표시 원료 금지·소비기한 확인·임박 식재료 우선 사용 구역 정리',
+        short: '1차 안심 식재료',
+        color: '#0f766e'
+      },
+      '2차': {
+        id: '2차',
+        label: '2차 미션',
+        activityTitle: '가로세로 위생 낱말 맞추기',
+        activityDesc: '8×8 위생 관련 용어 퍼즐 활동',
+        recordTitle: '제자리 쏙! 뚜껑 꽉! 냉장·냉동고 구역 정리 및 교차오염 예방',
+        recordDesc: '적정 온도 확인·식재료별 보관 위치 구분·전처리 밀폐 보관·칼·도마 구분 사용',
+        short: '2차 냉장·교차오염',
+        color: '#059669'
+      },
+      '3차': {
+        id: '3차',
+        label: '3차 미션',
+        activityTitle: '조리실 속 숨은 오류 찾기',
+        activityDesc: '조리실 그림 속 위생 관리 오류 7가지 찾기',
+        recordTitle: '구석구석 반짝! 조리실·보관실 청결 비결',
+        recordDesc: '조리대·싱크대·원료보관실·세척도구 마감 청결 관리',
+        short: '3차 조리실 청결',
+        color: '#0d9488'
+      }
     };
 
-    // 앱 데이터 상태
+    // 1차 활동지: 7문항 퀴즈
+    const QUIZ_DATA = [
+      {
+        q: '1. 냉장고와 냉동고의 적정 보관 온도 기준으로 올바른 것은?',
+        options: ['냉장 0~10℃ 이하, 냉동 -18℃ 이하', '냉장 15℃ 이하, 냉동 -5℃ 이하', '냉장 12℃ 이하, 냉동 -10℃ 이하'],
+        answer: 0,
+        exp: '부패·변질 우려 식품은 냉장 0~10℃ 이하, 냉동 -18℃ 이하로 유지해야 합니다.'
+      },
+      {
+        q: '2. 포장을 개봉하여 소분 보관하는 식재료 용기에 반드시 표시해야 할 사항은?',
+        options: ['제품명만 적으면 됨', '제품명·소비기한·개봉일 표시', '조리원 이름만 표시'],
+        answer: 1,
+        exp: '소분·개봉 식재료는 무표시 원료가 되지 않도록 제품명, 소비기한, 개봉일을 꼭 표시해야 합니다.'
+      },
+      {
+        q: '3. [O/X] 소비기한이 지난 식재료라도 조리에 사용하지 않고 냉장고 구석에 보관만 해두었다면 위생상 문제가 없다.',
+        options: ['O (그렇다)', 'X (아니다)'],
+        answer: 1,
+        exp: '소비기한이 경과된 원료나 완제품은 조리할 목적으로 보관하는 것만으로도 위반 사항입니다.'
+      },
+      {
+        q: '4. 집단급식소 등에서 식중독 원인 규명을 위해 매회 배식한 음식 1인분 분량을 보관하는 보존식 기준은?',
+        options: ['냉장 5℃ 이하에서 48시간', '영하 18℃ 이하에서 144시간 이상', '실온에서 24시간'],
+        answer: 1,
+        exp: '보존식은 매회 1인분 분량을 -18℃ 이하에서 144시간 이상 보관해야 합니다.'
+      },
+      {
+        q: '5. 육류·가금류 등 가열 조리 식품의 중심온도 측정 기준으로 올바른 것은?',
+        options: ['55℃ 이상 1분', '75℃ 이상 1분 이상 (어패류 85℃ 이상)', '60℃ 이상 30초'],
+        answer: 1,
+        exp: '가열 조리 식품은 중심온도 75℃ 이상(어패류는 85℃ 이상)에서 1분 이상 가열해야 합니다.'
+      },
+      {
+        q: '6. 세척·손질 등 전처리를 거친 식재료의 올바른 보관 방법은?',
+        options: ['물기가 빠지도록 뚜껑 없이 열어둠', '위생적인 뚜껑 있는 밀폐용기에 담아 보관', '신문지에 싸서 보관'],
+        answer: 1,
+        exp: '전처리를 거친 식재료는 교차오염을 막기 위해 덮개가 있는 밀폐용기에 담아 보관해야 합니다.'
+      },
+      {
+        q: '7. 행주와 수세미 관리 방법으로 올바르지 않은(오답) 것은?',
+        options: ['용도별로 구분하여 사용 후 살균·건조한다', '물기가 고인 싱크대 위에 행주와 수세미를 함께 방치한다', '정기적으로 열탕 또는 염소 소독을 실시한다'],
+        answer: 1,
+        exp: '행주와 수세미는 물기가 있는 곳에 함께 방치하면 세균이 급격히 번식하므로 구분하여 살균·건조해야 합니다.'
+      }
+    ];
+
+    // 2차 활동지: 8x8 가로세로 퍼즐 정확한 좌표
+    const CW_CELLS = {
+      '0,1': { char: '교', num: '1' },
+      '0,2': { char: '차' },
+      '0,3': { char: '오' },
+      '0,4': { char: '염', num: '2' },
+      '1,4': { char: '소', num: '3' },
+      '1,5': { char: '비' },
+      '1,6': { char: '기' },
+      '1,7': { char: '한' },
+      '2,4': { char: '소' },
+      '3,2': { char: '식', num: '4' },
+      '3,3': { char: '중', num: '5' },
+      '3,4': { char: '독' },
+      '4,3': { char: '심' },
+      '4,5': { char: '보', num: '7' },
+      '5,3': { char: '온', num: '6' },
+      '5,4': { char: '도' },
+      '5,5': { char: '관' },
+      '5,6': { char: '리' },
+      '6,3': { char: '도' },
+      '6,5': { char: '기' },
+      '7,5': { char: '준' }
+    };
+
+    // 3차 활동지: SVG 숨은 오류 7가지
+    const KITCHEN_ERRORS = [
+      { id: 1, cx: 122, cy: 426, name: '바닥에 바로 놓인 식재료 상자', rule: '식재료는 바닥에서 15cm 이상 띄워 받침대·선반 위에 보관해야 합니다.' },
+      { id: 2, cx: 97, cy: 139, name: '냉장고 온도계 15℃ 경고', rule: '냉장 적정 온도(0~10℃ 이하)를 초과했습니다. 매일 온도를 점검·유지하세요.' },
+      { id: 3, cx: 335, cy: 32, name: '무표시(?) 및 소비기한 경과(2025.08) 양념통', rule: '무표시 원료 사용을 금지하고, 소비기한이 지난 제품은 즉시 폐기해야 합니다.' },
+      { id: 4, cx: 335, cy: 233, name: '한 도마 위 생고기와 채소 혼용', rule: '교차오염 방지를 위해 육류용·채소용 칼과 도마를 반드시 구분 사용하세요.' },
+      { id: 5, cx: 350, cy: 145, name: '위생모 밖으로 길게 삐져나온 머리카락', rule: '이물 혼입 예방을 위해 머리카락이 위생모 밖으로 나오지 않게 완전히 감싸야 합니다.' },
+      { id: 6, cx: 618, cy: 232, name: '싱크대 물기 위 행주·수세미 함께 방치', rule: '세척도구는 용도별로 구분하고 사용 후 세척·살균하여 건조 보관해야 합니다.' },
+      { id: 7, cx: 670, cy: 415, name: '뚜껑이 활짝 열린 음식물 쓰레기통', rule: '해충 유입과 악취 방지를 위해 음식물 쓰레기통은 항상 뚜껑을 닫아 보관하세요.' }
+    ];
+
+    // ==================== 2. 날짜 유틸 & 기본 일정 생성 ====================
+    function formatDateYMD(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDays(baseDate, days) {
+      const d = new Date(baseDate.getTime());
+      d.setDate(d.getDate() + days);
+      return formatDateYMD(d);
+    }
+
+    function getTodayYMD() {
+      return formatDateYMD(new Date());
+    }
+
+    function fmtDot(ymd) {
+      return (ymd || '').replace(/-/g, '.');
+    }
+
+    function diffDays(targetYmd) {
+      const t = new Date(targetYmd + 'T00:00:00');
+      const n = new Date(getTodayYMD() + 'T00:00:00');
+      return Math.ceil((t - n) / (1000 * 60 * 60 * 24));
+    }
+
+    function getPeriodStatus(startYmd, endYmd) {
+      const today = getTodayYMD();
+      if (today < startYmd) return { code: 'upcoming', label: '진행 예정', badgeCls: 'bg-amber-100 text-amber-800 border-amber-200', active: false };
+      if (today > endYmd) return { code: 'ended', label: '마감', badgeCls: 'bg-slate-200 text-slate-600 border-slate-300', active: false };
+      return { code: 'active', label: '진행 중', badgeCls: 'bg-emerald-100 text-emerald-800 border-emerald-200', active: true };
+    }
+
+    function createDefaultSchedule() {
+      const now = new Date();
+      return {
+        m1Start: addDays(now, -5),
+        m1End: addDays(now, 20),
+        m2Start: addDays(now, -2),
+        m2End: addDays(now, 30),
+        m3Start: addDays(now, 15),
+        m3End: addDays(now, 45),
+        galleryOpen: formatDateYMD(now),
+        voteStart: formatDateYMD(now),
+        voteEnd: addDays(now, 14)
+      };
+    }
+
+    // ==================== 3. 앱 상태 및 localStorage ====================
     let store = {
+      schedule: createDefaultSchedule(),
       submissions: [],
+      activityLogs: [],
       authCodes: [],
       votes: []
     };
 
-    // UI 상태
     let currentView = 'home';
+    let currentMissionRound = '1차';
+    let currentMissionSubTab = 'activity';
     let galleryTypeFilter = '전체';
     let galleryMissionFilter = '전체';
     let resultTab = '전체';
-    let adminTab = 'submissions';
+    let adminTab = 'schedule';
     let subStatusFilter = 'all';
+    let subRoundFilter = '전체';
     let isAdminLoggedIn = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
 
     let uploadedImages = [];
@@ -773,19 +1300,23 @@
     let detailEntry = null;
     let detailPageIdx = 0;
     let detailZoom = 1;
+    let foundKitchenErrors = new Set();
 
-    // ==================== 2. localStorage 읽기/쓰기 ====================
     function loadStore() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          store.submissions = Array.isArray(parsed.submissions) ? parsed.submissions : [];
-          store.authCodes = Array.isArray(parsed.authCodes) ? parsed.authCodes : [];
-          store.votes = Array.isArray(parsed.votes) ? parsed.votes : [];
+          const p = JSON.parse(raw);
+          store.schedule = Object.assign(createDefaultSchedule(), p.schedule || {});
+          store.submissions = Array.isArray(p.submissions) ? p.submissions : [];
+          store.activityLogs = Array.isArray(p.activityLogs) ? p.activityLogs : [];
+          store.authCodes = Array.isArray(p.authCodes) ? p.authCodes : [];
+          store.votes = Array.isArray(p.votes) ? p.votes : [];
+        } else {
+          store.schedule = createDefaultSchedule();
         }
-      } catch (err) {
-        console.error('데이터 불러오기 오류:', err);
+      } catch (e) {
+        store.schedule = createDefaultSchedule();
       }
     }
 
@@ -798,10 +1329,10 @@
         if (err && (err.name === 'QuotaExceededError' || err.code === 22)) {
           openCustomModal({
             title: '브라우저 저장 공간 부족',
-            message: '브라우저 자체 저장소(약 5MB) 용량이 가득 찼습니다.\n관리자 페이지에서 불필요한 사례를 삭제하거나 JSON 백업 후 초기화해 주세요.'
+            message: '브라우저 저장소(약 5MB) 용량이 가득 찼습니다.\n관리자 페이지에서 불필요한 제출 자료를 삭제하거나 JSON 백업 후 초기화해 주세요.'
           });
         } else {
-          openCustomModal({ title: '저장 오류', message: '데이터를 저장하는 중 문제가 발생했습니다.' });
+          openCustomModal({ title: '저장 오류', message: '브라우저 저장소에 기록할 수 없습니다.' });
         }
         return false;
       }
@@ -815,12 +1346,20 @@
       return store.votes.filter((v) => v.submissionId === submissionId).length;
     }
 
+    function getMissionDates(roundId) {
+      const s = store.schedule;
+      if (roundId === '1차') return { start: s.m1Start, end: s.m1End };
+      if (roundId === '2차') return { start: s.m2Start, end: s.m2End };
+      return { start: s.m3Start, end: s.m3End };
+    }
+
     function refreshAllUI() {
-      renderHomeStats();
+      renderHome();
       renderAgencyDatalist();
-      renderGallery();
-      renderVoteSection();
-      renderResults();
+      renderMissionView();
+      renderGalleryView();
+      renderVoteView();
+      renderResultsView();
       if (isAdminLoggedIn) {
         document.getElementById('admin-login-box').classList.add('hidden');
         document.getElementById('admin-panel').classList.remove('hidden');
@@ -828,27 +1367,30 @@
       }
     }
 
-    // ==================== 3. 내비게이션 & 모달 ====================
+    // ==================== 4. 내비게이션 & 모달 ====================
     function switchView(viewName) {
       currentView = viewName;
-      ['home', 'submit', 'gallery', 'vote', 'results', 'admin'].forEach((v) => {
+      ['home', 'mission', 'gallery', 'vote', 'results', 'admin'].forEach((v) => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
       });
-
       document.querySelectorAll('.pc-nav-btn').forEach((btn) => {
         btn.className = btn.dataset.nav === viewName
           ? 'pc-nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition bg-teal-700 text-white shadow-xs'
           : 'pc-nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition text-slate-700 hover:bg-white/80';
       });
-
       document.querySelectorAll('.m-nav-btn').forEach((btn) => {
         btn.className = btn.dataset.mnav === viewName
           ? 'm-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold text-teal-700 bg-teal-50/80'
           : 'm-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-slate-500';
       });
-
-      if (viewName === 'vote') renderVoteDemoHint();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openMissionDirect(roundId, subTab) {
+      currentMissionRound = roundId;
+      currentMissionSubTab = subTab;
+      switchView('mission');
+      renderMissionView();
     }
 
     function closeModal(id) {
@@ -888,22 +1430,87 @@
           cancelBtn.onclick = null;
           resolve(showInput ? (confirmed ? inputEl.value.trim() : null) : confirmed);
         };
-
         okBtn.onclick = () => done(true);
         cancelBtn.onclick = () => done(false);
       });
     }
 
-    // ==================== 4. 메인 화면 ====================
-    function renderHomeStats() {
-      const pendingCount = store.submissions.filter((s) => s.status === 'pending').length;
-      const approvedCount = store.submissions.filter((s) => s.status === 'approved').length;
+    // ==================== 5. 메인 화면 (홈) ====================
+    function renderHome() {
+      const s = store.schedule;
+      const today = getTodayYMD();
 
+      // 공유관 & 투표 일정 배너
+      const galleryOpen = today >= s.galleryOpen;
+      const gDday = diffDays(s.galleryOpen);
+      const voteStatus = getPeriodStatus(s.voteStart, s.voteEnd);
+
+      document.getElementById('home-schedule-banner').innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold text-slate-500">우수사례 온라인 공유관</p>
+            <p class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">오픈일: ${fmtDot(s.galleryOpen)}</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${galleryOpen ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-amber-100 text-amber-800 border-amber-200'}">
+            ${galleryOpen ? '공개 중' : `오픈 D-${gDday}`}
+          </span>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold text-slate-500">기관별 온라인 투표 기간</p>
+            <p class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">${fmtDot(s.voteStart)} ~ ${fmtDot(s.voteEnd)}</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${voteStatus.badgeCls}">
+            ${voteStatus.label}
+          </span>
+        </div>
+      `;
+
+      // 미션 1·2·3 카드 (제목 아래 "미션 기한: YYYY.MM.DD ~ YYYY.MM.DD" 필수 표시)
+      document.getElementById('home-missions-grid').innerHTML = ['1차', '2차', '3차'].map((rid) => {
+        const m = MISSIONS[rid];
+        const dates = getMissionDates(rid);
+        const st = getPeriodStatus(dates.start, dates.end);
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">${m.label}</span>
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full border ${st.badgeCls}">${st.label}</span>
+              </div>
+              <div>
+                <h4 class="text-base font-extrabold text-slate-900">${m.activityTitle}</h4>
+                <p class="text-xs font-bold text-teal-700 mt-1">미션 기한: ${fmtDot(dates.start)} ~ ${fmtDot(dates.end)}</p>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 space-y-1 text-xs text-slate-600">
+                <p><strong>· 활동지:</strong> ${m.activityDesc}</p>
+                <p><strong>· 실천 기록지:</strong> ${m.recordTitle}</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" onclick="openMissionDirect('${rid}', 'activity')"
+                class="py-2.5 px-3 rounded-xl text-xs font-extrabold transition ${st.active ? 'bg-teal-700 hover:bg-teal-800 text-white' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}">
+                활동지 참여
+              </button>
+              <button type="button" onclick="openMissionDirect('${rid}', 'record')"
+                class="py-2.5 px-3 rounded-xl text-xs font-extrabold transition ${st.active ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}">
+                실천 기록지 제출
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 통계 카드
+      const pendingCnt = store.submissions.filter((x) => x.status === 'pending').length;
+      const approvedCnt = store.submissions.filter((x) => x.status === 'approved').length;
       document.getElementById('stat-total-sub').innerHTML = `${store.submissions.length}<span class="text-sm font-semibold text-slate-500 ml-1">건</span>`;
-      document.getElementById('stat-pending-sub').textContent = `승인 대기 ${pendingCount}건`;
-      document.getElementById('stat-approved-sub').innerHTML = `${approvedCount}<span class="text-sm font-semibold text-slate-500 ml-1">건</span>`;
-      document.getElementById('stat-total-codes').innerHTML = `${store.authCodes.length}<span class="text-sm font-semibold text-slate-500 ml-1">개</span>`;
+      document.getElementById('stat-pending-sub').textContent = `승인 대기 ${pendingCnt}건`;
+      document.getElementById('stat-approved-sub').innerHTML = `${approvedCnt}<span class="text-sm font-semibold text-slate-500 ml-1">건</span>`;
+      document.getElementById('stat-total-act').innerHTML = `${store.activityLogs.length}<span class="text-sm font-semibold text-slate-500 ml-1">건</span>`;
       document.getElementById('stat-total-votes').innerHTML = `${store.votes.length}<span class="text-sm font-semibold text-slate-500 ml-1">기관</span>`;
+      document.getElementById('stat-total-codes').textContent = `발급 인증번호 ${store.authCodes.length}개`;
     }
 
     function renderAgencyDatalist() {
@@ -918,32 +1525,318 @@
       }
     }
 
-    // ==================== 5. 활동지 제출 (PDF.js & Canvas 800px / 0.65 압축) ====================
+    // ==================== 6. 활동지 · 미션 제출 (일정 연동) ====================
+    function renderMissionView() {
+      // 1차·2차·3차 탭 렌더링
+      document.getElementById('mission-round-tabs').innerHTML = ['1차', '2차', '3차'].map((rid) => {
+        const m = MISSIONS[rid];
+        const dates = getMissionDates(rid);
+        const st = getPeriodStatus(dates.start, dates.end);
+        const isSel = currentMissionRound === rid;
+        return `
+          <button type="button" onclick="selectMissionRound('${rid}')"
+            class="p-3.5 rounded-xl border text-left transition ${isSel ? 'bg-teal-700 text-white border-teal-700 shadow-sm' : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-extrabold">${m.label}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isSel ? 'bg-white/20 text-white' : st.badgeCls}">${st.label}</span>
+            </div>
+            <p class="text-[11px] mt-1 ${isSel ? 'text-teal-100' : 'text-slate-500'}">${fmtDot(dates.start)} ~ ${fmtDot(dates.end)}</p>
+          </button>
+        `;
+      }).join('');
+
+      const dates = getMissionDates(currentMissionRound);
+      const st = getPeriodStatus(dates.start, dates.end);
+      const lockedBox = document.getElementById('mission-locked-box');
+      const activeArea = document.getElementById('mission-active-area');
+
+      if (!st.active) {
+        lockedBox.classList.remove('hidden');
+        activeArea.classList.add('hidden');
+        document.getElementById('mission-locked-title').textContent = `${currentMissionRound} 미션은 현재 참여 기간이 아닙니다 (${st.label})`;
+        document.getElementById('mission-locked-period').textContent = `운영 기간: ${fmtDot(dates.start)} ~ ${fmtDot(dates.end)}`;
+        return;
+      }
+
+      lockedBox.classList.add('hidden');
+      activeArea.classList.remove('hidden');
+
+      // 서브 탭 스타일
+      document.querySelectorAll('.msub-btn').forEach((b) => {
+        b.className = b.dataset.msub === currentMissionSubTab
+          ? 'msub-btn flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition bg-teal-700 text-white'
+          : 'msub-btn flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-600 hover:bg-slate-100';
+      });
+
+      document.getElementById('mission-sub-activity').classList.toggle('hidden', currentMissionSubTab !== 'activity');
+      document.getElementById('mission-sub-record').classList.toggle('hidden', currentMissionSubTab !== 'record');
+
+      // 활동지 차수별 표시
+      document.getElementById('activity-round-1').classList.toggle('hidden', currentMissionRound !== '1차');
+      document.getElementById('activity-round-2').classList.toggle('hidden', currentMissionRound !== '2차');
+      document.getElementById('activity-round-3').classList.toggle('hidden', currentMissionRound !== '3차');
+
+      // 실천 기록지 안내 갱신
+      const m = MISSIONS[currentMissionRound];
+      document.getElementById('rec-round-badge').textContent = `${m.label} 실천 기록지`;
+      document.getElementById('rec-round-title').textContent = m.recordTitle;
+      document.getElementById('rec-round-desc').textContent = m.recordDesc;
+    }
+
+    function selectMissionRound(rid) {
+      currentMissionRound = rid;
+      renderMissionView();
+    }
+
+    function setMissionSubTab(sub) {
+      currentMissionSubTab = sub;
+      renderMissionView();
+    }
+
+    // ---- [1차 활동지] 위생 지식 한판승부! 퀴즈 ----
+    function initQuizUI() {
+      const wrap = document.getElementById('quiz-container');
+      wrap.innerHTML = QUIZ_DATA.map((item, idx) => `
+        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2.5" id="quiz-q-${idx}">
+          <p class="text-sm font-extrabold text-slate-900">${item.q}</p>
+          <div class="space-y-1.5">
+            ${item.options.map((opt, oIdx) => `
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-teal-400 cursor-pointer text-xs sm:text-sm">
+                <input type="radio" name="quiz_q_${idx}" value="${oIdx}" class="accent-teal-700 w-4 h-4 shrink-0" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <p id="quiz-exp-${idx}" class="hidden text-xs font-bold p-2.5 rounded-xl"></p>
+        </div>
+      `).join('');
+    }
+
+    async function gradeQuiz() {
+      const agencyName = (document.getElementById('act-agency-name').value || '').trim();
+      const agencyType = document.getElementById('act-agency-type').value;
+      if (!agencyName) {
+        await openCustomModal({ title: '기관명 입력', message: '상단에 참여 기관명을 먼저 입력해 주세요.' });
+        return;
+      }
+
+      let correct = 0;
+      for (let i = 0; i < QUIZ_DATA.length; i++) {
+        const checked = document.querySelector(`input[name="quiz_q_${i}"]:checked`);
+        const expEl = document.getElementById(`quiz-exp-${i}`);
+        expEl.classList.remove('hidden');
+        if (checked && Number(checked.value) === QUIZ_DATA[i].answer) {
+          correct++;
+          expEl.className = 'text-xs font-bold p-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200';
+          expEl.textContent = `정답! ${QUIZ_DATA[i].exp}`;
+        } else {
+          expEl.className = 'text-xs font-bold p-2.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-200';
+          expEl.textContent = `오답 (정답: ${QUIZ_DATA[i].options[QUIZ_DATA[i].answer]}) — ${QUIZ_DATA[i].exp}`;
+        }
+      }
+
+      const score = Math.round((correct / QUIZ_DATA.length) * 100);
+      const box = document.getElementById('quiz-result-box');
+      box.className = 'rounded-2xl p-5 border bg-teal-50 border-teal-200 text-teal-900 space-y-1';
+      box.innerHTML = `
+        <p class="text-base font-extrabold">${escapeHtml(agencyName)} — 1차 위생 지식 퀴즈 채점 완료!</p>
+        <p class="text-sm font-bold">총 ${QUIZ_DATA.length}문항 중 ${correct}문항 정답 (${score}점)</p>
+      `;
+      box.classList.remove('hidden');
+
+      store.activityLogs.unshift({
+        id: makeId('act'),
+        roundId: '1차',
+        activityName: '위생 지식 한판승부! (퀴즈)',
+        agencyName,
+        agencyType,
+        scoreText: `${correct}/${QUIZ_DATA.length} (${score}점)`,
+        createdAt: Date.now()
+      });
+      saveStore();
+      showToast('1차 퀴즈 참여 결과가 저장되었습니다.');
+    }
+
+    function resetQuiz() {
+      initQuizUI();
+      document.getElementById('quiz-result-box').classList.add('hidden');
+    }
+
+    // ---- [2차 활동지] 8x8 가로세로 위생 낱말 맞추기 ----
+    function initCrosswordUI() {
+      const grid = document.getElementById('crossword-grid');
+      let html = '';
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const key = `${r},${c}`;
+          const cell = CW_CELLS[key];
+          if (!cell) {
+            html += `<div class="bg-slate-700 rounded-md"></div>`;
+          } else {
+            html += `
+              <div class="relative bg-white rounded-md border border-slate-400 flex items-center justify-center overflow-hidden" id="cw-box-${r}-${c}">
+                ${cell.num ? `<span class="absolute top-0.5 left-1 text-[9px] font-extrabold text-teal-700 leading-none pointer-events-none">${cell.num}</span>` : ''}
+                <input type="text" maxlength="1" id="cw-in-${r}-${c}" data-r="${r}" data-c="${c}"
+                  class="cw-cell-input" aria-label="${r}행 ${c}열 입력" />
+              </div>`;
+          }
+        }
+      }
+      grid.innerHTML = html;
+    }
+
+    function revealCrosswordHint() {
+      const keys = Object.keys(CW_CELLS);
+      for (const k of keys) {
+        const [r, c] = k.split(',');
+        const input = document.getElementById(`cw-in-${r}-${c}`);
+        if (input && input.value.trim() !== CW_CELLS[k].char) {
+          input.value = CW_CELLS[k].char;
+          input.classList.add('text-amber-700');
+          showToast(`힌트: (${Number(r) + 1}행 ${Number(c) + 1}열)에 '${CW_CELLS[k].char}' 글자를 채웠습니다.`);
+          return;
+        }
+      }
+      showToast('모든 칸이 이미 정답으로 채워져 있습니다!');
+    }
+
+    async function checkCrossword() {
+      const agencyName = (document.getElementById('act-agency-name').value || '').trim();
+      const agencyType = document.getElementById('act-agency-type').value;
+      if (!agencyName) {
+        await openCustomModal({ title: '기관명 입력', message: '상단에 참여 기관명을 먼저 입력해 주세요.' });
+        return;
+      }
+
+      const keys = Object.keys(CW_CELLS);
+      let correct = 0;
+      keys.forEach((k) => {
+        const [r, c] = k.split(',');
+        const box = document.getElementById(`cw-box-${r}-${c}`);
+        const input = document.getElementById(`cw-in-${r}-${c}`);
+        if (input.value.trim() === CW_CELLS[k].char) {
+          correct++;
+          box.classList.remove('bg-rose-50', 'border-rose-400');
+          box.classList.add('bg-emerald-50', 'border-emerald-500');
+        } else {
+          box.classList.remove('bg-emerald-50', 'border-emerald-500');
+          box.classList.add('bg-rose-50', 'border-rose-400');
+        }
+      });
+
+      const pct = Math.round((correct / keys.length) * 100);
+      const resBox = document.getElementById('crossword-result-box');
+      resBox.classList.remove('hidden');
+      resBox.className = pct === 100
+        ? 'rounded-xl p-4 border bg-emerald-50 border-emerald-300 text-emerald-900 text-sm font-bold'
+        : 'rounded-xl p-4 border bg-amber-50 border-amber-300 text-amber-900 text-sm font-bold';
+      resBox.textContent = pct === 100
+        ? `축하합니다! ${agencyName} — 21글자 모두 정답(100점)으로 퍼즐을 완성했습니다!`
+        : `${keys.length}글자 중 ${correct}글자 정답 (${pct}점). 붉은 칸을 다시 확인해 보세요!`;
+
+      store.activityLogs.unshift({
+        id: makeId('act'),
+        roundId: '2차',
+        activityName: '가로세로 위생 낱말 맞추기',
+        agencyName,
+        agencyType,
+        scoreText: `${correct}/${keys.length} (${pct}점)`,
+        createdAt: Date.now()
+      });
+      saveStore();
+      showToast('2차 가로세로 퍼즐 참여 결과가 저장되었습니다.');
+    }
+
+    function resetCrossword() {
+      initCrosswordUI();
+      document.getElementById('crossword-result-box').classList.add('hidden');
+    }
+
+    // ---- [3차 활동지] SVG 조리실 숨은 오류 7가지 찾기 ----
+    function handleKitchenErrorClick(event, errorId) {
+      event.stopPropagation();
+      if (foundKitchenErrors.has(errorId)) {
+        showToast(`이미 찾은 오류(${errorId}번)입니다.`);
+        return;
+      }
+      foundKitchenErrors.add(errorId);
+      renderKitchenErrorState();
+      const errObj = KITCHEN_ERRORS.find((e) => e.id === errorId);
+      showToast(`오류 발견! (${foundKitchenErrors.size}/7) — ${errObj.name}`);
+    }
+
+    function handleKitchenSvgMiss(event) {
+      if (event.target.closest('.svg-error-hotspot')) return;
+      showToast('이곳은 정상 구역입니다. 다른 위생 오류를 찾아 클릭해 보세요!');
+    }
+
+    function renderKitchenErrorState() {
+      document.getElementById('err-counter-badge').textContent = `발견 ${foundKitchenErrors.size} / 7`;
+      const markerLayer = document.getElementById('kitchen-markers-layer');
+      markerLayer.innerHTML = Array.from(foundKitchenErrors).map((id) => {
+        const e = KITCHEN_ERRORS.find((x) => x.id === id);
+        return `
+          <g pointer-events="none">
+            <circle cx="${e.cx}" cy="${e.cy}" r="24" fill="rgba(16,185,129,0.22)" stroke="#059669" stroke-width="4" />
+            <circle cx="${e.cx + 18}" cy="${e.cy - 18}" r="11" fill="#059669" />
+            <text x="${e.cx + 18}" y="${e.cy - 14}" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">${e.id}</text>
+          </g>`;
+      }).join('');
+
+      const listEl = document.getElementById('kitchen-found-list');
+      if (foundKitchenErrors.size === 0) {
+        listEl.innerHTML = `<div class="col-span-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-center text-xs text-slate-500">그림 속 위생 오류 7곳을 클릭하면 이곳에 발견 목록과 올바른 관리 수칙이 표시됩니다.</div>`;
+        return;
+      }
+      listEl.innerHTML = Array.from(foundKitchenErrors).sort((a, b) => a - b).map((id) => {
+        const e = KITCHEN_ERRORS.find((x) => x.id === id);
+        return `
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+            <p class="text-xs font-extrabold text-emerald-900">${e.id}. ${e.name}</p>
+            <p class="text-[11px] text-emerald-800">${e.rule}</p>
+          </div>`;
+      }).join('');
+    }
+
+    async function saveHiddenErrorsResult() {
+      const agencyName = (document.getElementById('act-agency-name').value || '').trim();
+      const agencyType = document.getElementById('act-agency-type').value;
+      if (!agencyName) {
+        await openCustomModal({ title: '기관명 입력', message: '상단에 참여 기관명을 먼저 입력해 주세요.' });
+        return;
+      }
+      const cnt = foundKitchenErrors.size;
+      const score = Math.round((cnt / 7) * 100);
+      store.activityLogs.unshift({
+        id: makeId('act'),
+        roundId: '3차',
+        activityName: '조리실 속 숨은 오류 찾기',
+        agencyName,
+        agencyType,
+        scoreText: `${cnt}/7 (${score}점)`,
+        createdAt: Date.now()
+      });
+      saveStore();
+      showToast(`3차 숨은 오류 찾기 결과(${cnt}/7)가 저장되었습니다!`);
+    }
+
+    function resetHiddenErrors() {
+      foundKitchenErrors.clear();
+      renderKitchenErrorState();
+    }
+
+    // ---- 실천 기록지 파일 업로드 & 압축 (800px / 0.65) ----
     function setupDragAndDrop() {
       const zone = document.getElementById('drop-zone');
-      ['dragenter', 'dragover'].forEach((evt) => {
-        zone.addEventListener(evt, (e) => {
-          e.preventDefault();
-          zone.classList.add('drop-active');
-        });
-      });
-      ['dragleave', 'drop'].forEach((evt) => {
-        zone.addEventListener(evt, (e) => {
-          e.preventDefault();
-          zone.classList.remove('drop-active');
-        });
-      });
+      ['dragenter', 'dragover'].forEach((evt) => zone.addEventListener(evt, (e) => { e.preventDefault(); zone.classList.add('drop-active'); }));
+      ['dragleave', 'drop'].forEach((evt) => zone.addEventListener(evt, (e) => { e.preventDefault(); zone.classList.remove('drop-active'); }));
       zone.addEventListener('drop', (e) => {
-        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-          processUploadedFiles(Array.from(e.dataTransfer.files));
-        }
+        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) processUploadedFiles(Array.from(e.dataTransfer.files));
       });
     }
 
     function handleFileUpload(event) {
-      if (event.target.files && event.target.files.length > 0) {
-        processUploadedFiles(Array.from(event.target.files));
-      }
+      if (event.target.files && event.target.files.length > 0) processUploadedFiles(Array.from(event.target.files));
     }
 
     async function processUploadedFiles(files) {
@@ -955,9 +1848,8 @@
       try {
         const first = files[0];
         if (first.type === 'application/pdf' || first.name.toLowerCase().endsWith('.pdf')) {
-          if (!window.pdfjsLib) throw new Error('PDF 변환 라이브러리를 불러오지 못했습니다.');
+          if (!window.pdfjsLib) throw new Error('PDF.js 로드 실패');
           progressText.textContent = 'PDF 페이지를 이미지로 변환·압축하는 중입니다...';
-
           const arrayBuffer = await first.arrayBuffer();
           const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
           const totalPages = Math.min(pdf.numPages, 3);
@@ -968,23 +1860,16 @@
             const unscaled = page.getViewport({ scale: 1 });
             const scale = Math.min(800 / unscaled.width, 2.0);
             const viewport = page.getViewport({ scale });
-
             const canvas = document.createElement('canvas');
             canvas.width = Math.round(viewport.width);
             canvas.height = Math.round(viewport.height);
             const ctx = canvas.getContext('2d');
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-
             await page.render({ canvasContext: ctx, viewport }).promise;
             uploadedImages.push(canvas.toDataURL('image/jpeg', 0.65));
           }
-
-          renderConvertedThumbnails(
-            pdf.numPages > 3
-              ? `PDF 총 ${pdf.numPages}페이지 중 앞 3페이지가 압축 변환되었습니다.`
-              : `PDF ${totalPages}페이지가 이미지로 자동 변환되었습니다.`
-          );
+          renderConvertedThumbnails(`PDF ${totalPages}페이지가 최적 이미지(가로 최대 800px)로 변환되었습니다.`);
         } else {
           const imgFiles = files.filter((f) => f.type.startsWith('image/')).slice(0, 3);
           if (imgFiles.length === 0) {
@@ -992,15 +1877,13 @@
             return;
           }
           for (let i = 0; i < imgFiles.length; i++) {
-            progressText.textContent = `이미지 최적화 변환 중... (${i + 1} / ${imgFiles.length}장)`;
-            const dataUrl = await resizeImageFile(imgFiles[i], 800, 0.65);
-            uploadedImages.push(dataUrl);
+            progressText.textContent = `이미지 압축 변환 중... (${i + 1} / ${imgFiles.length}장)`;
+            uploadedImages.push(await resizeImageFile(imgFiles[i], 800, 0.65));
           }
-          renderConvertedThumbnails(`이미지 ${uploadedImages.length}장이 최적화(가로 최대 800px) 변환되었습니다.`);
+          renderConvertedThumbnails(`이미지 ${uploadedImages.length}장이 최적화 변환되었습니다.`);
         }
       } catch (err) {
-        console.error('파일 변환 오류:', err);
-        await openCustomModal({ title: '변환 오류', message: '파일을 이미지로 변환하는 중 오류가 발생했습니다. 다른 파일로 시도해 주세요.' });
+        await openCustomModal({ title: '변환 오류', message: '파일 변환 중 오류가 발생했습니다. 다른 파일로 시도해 주세요.' });
       } finally {
         progressBox.classList.add('hidden');
       }
@@ -1012,15 +1895,10 @@
         reader.onload = (e) => {
           const img = new Image();
           img.onload = () => {
-            let w = img.width;
-            let h = img.height;
-            if (w > maxWidth) {
-              h = Math.round((h * maxWidth) / w);
-              w = maxWidth;
-            }
+            let w = img.width, h = img.height;
+            if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
             const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
+            canvas.width = w; canvas.height = h;
             const ctx = canvas.getContext('2d');
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, w, h);
@@ -1036,29 +1914,14 @@
     }
 
     function renderConvertedThumbnails(summaryText) {
-      const area = document.getElementById('converted-preview-area');
-      const thumbs = document.getElementById('converted-thumbnails');
       document.getElementById('converted-summary').textContent = summaryText;
-      thumbs.innerHTML = uploadedImages.map((src, idx) => `
-        <div class="bg-white border border-slate-200 rounded-xl p-2 text-center space-y-1.5">
-          <img src="${src}" alt="변환 이미지 ${idx + 1}" class="w-full h-44 object-contain rounded-lg bg-slate-50 cursor-pointer"
-            onclick="previewSingleImage(${idx})" />
-          <p class="text-[11px] font-bold text-slate-600">${idx + 1}페이지 (클릭하여 확대)</p>
+      document.getElementById('converted-thumbnails').innerHTML = uploadedImages.map((src, idx) => `
+        <div class="bg-white border border-slate-200 rounded-xl p-2 text-center space-y-1">
+          <img src="${src}" alt="변환 ${idx + 1}" class="w-full h-40 object-contain rounded-lg bg-slate-50" />
+          <p class="text-[11px] font-bold text-slate-600">${idx + 1}페이지</p>
         </div>
       `).join('');
-      area.classList.remove('hidden');
-    }
-
-    function previewSingleImage(idx) {
-      openDetailModalInternal({
-        agencyName: '업로드 미리보기',
-        agencyType: '변환 확인',
-        missionId: document.getElementById('sub-mission').value,
-        tipTitle: document.getElementById('sub-tip-title').value || '변환된 활동지 미리보기',
-        pledge: document.getElementById('sub-pledge').value || '-',
-        images: uploadedImages,
-        id: null
-      }, false, idx);
+      document.getElementById('converted-preview-area').classList.remove('hidden');
     }
 
     function clearUploadedFiles() {
@@ -1070,7 +1933,7 @@
     async function handleSubmission(event) {
       event.preventDefault();
       if (uploadedImages.length === 0) {
-        await openCustomModal({ title: '파일 첨부 필요', message: '활동지 PDF 또는 사진(JPG·PNG) 파일을 먼저 업로드해 주세요.' });
+        await openCustomModal({ title: '파일 첨부 필요', message: '실천 기록지 PDF 또는 사진 파일을 먼저 업로드해 주세요.' });
         return;
       }
 
@@ -1080,7 +1943,7 @@
         agencyName: document.getElementById('sub-agency-name').value.trim(),
         manager: document.getElementById('sub-manager').value.trim(),
         contact: document.getElementById('sub-contact').value.trim(),
-        missionId: document.getElementById('sub-mission').value,
+        missionId: currentMissionRound,
         tipTitle: document.getElementById('sub-tip-title').value.trim(),
         pledge: document.getElementById('sub-pledge').value.trim(),
         images: uploadedImages.slice(),
@@ -1090,22 +1953,38 @@
       };
 
       store.submissions.unshift(newSub);
-      if (!saveStore()) {
-        store.submissions.shift();
-        return;
-      }
+      if (!saveStore()) { store.submissions.shift(); return; }
 
       document.getElementById('submit-form').reset();
       clearUploadedFiles();
-
       await openCustomModal({
-        title: '활동지 접수 완료',
-        message: '활동지가 「승인 대기」 상태로 정상 접수되었습니다.\n센터 관리자 승인 후 「우수사례 온라인 공유관」에 공개됩니다.'
+        title: `${currentMissionRound} 실천 기록지 접수 완료`,
+        message: '실천 기록지가 승인 대기 상태로 접수되었습니다.\n센터 관리자 승인 후 「우수사례 온라인 공유관」에 공개됩니다.'
       });
       switchView('home');
     }
 
-    // ==================== 6. 우수사례 온라인 공유관 ====================
+    // ==================== 7. 우수사례 온라인 공유관 (오픈일 연동) ====================
+    function renderGalleryView() {
+      const openDate = store.schedule.galleryOpen;
+      const today = getTodayYMD();
+      const lockedBox = document.getElementById('gallery-locked-box');
+      const openArea = document.getElementById('gallery-open-area');
+
+      if (today < openDate) {
+        lockedBox.classList.remove('hidden');
+        openArea.classList.add('hidden');
+        const dday = diffDays(openDate);
+        document.getElementById('gallery-dday-badge').textContent = `오픈까지 D-${dday}`;
+        document.getElementById('gallery-open-date-text').textContent = `오픈 예정일: ${fmtDot(openDate)}`;
+        return;
+      }
+
+      lockedBox.classList.add('hidden');
+      openArea.classList.remove('hidden');
+      renderGallery();
+    }
+
     function setGalleryType(type) {
       galleryTypeFilter = type;
       document.querySelectorAll('.gtype-btn').forEach((b) => {
@@ -1134,19 +2013,12 @@
         if (s.status !== 'approved') return false;
         if (galleryTypeFilter !== '전체' && s.agencyType !== galleryTypeFilter) return false;
         if (galleryMissionFilter !== '전체' && s.missionId !== galleryMissionFilter) return false;
-        if (keyword) {
-          const hay = `${s.agencyName} ${s.tipTitle} ${s.pledge}`.toLowerCase();
-          if (!hay.includes(keyword)) return false;
-        }
+        if (keyword && !`${s.agencyName} ${s.tipTitle} ${s.pledge}`.toLowerCase().includes(keyword)) return false;
         return true;
       });
 
       if (approved.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-2">
-            <p class="text-base font-bold text-slate-700">공개된 우수사례가 없습니다.</p>
-            <p class="text-xs text-slate-500">메인 화면의 [시연용 예시 데이터 일괄 생성]을 누르거나 활동지를 제출·승인해 보세요.</p>
-          </div>`;
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center text-sm text-slate-500">공개된 우수사례가 없습니다. 메인 화면에서 [시연용 예시 데이터 일괄 생성]을 눌러보세요.</div>`;
         return;
       }
 
@@ -1154,23 +2026,16 @@
         const m = MISSIONS[item.missionId] || MISSIONS['1차'];
         const vCount = getVoteCount(item.id);
         const thumb = (item.images && item.images[0]) || '';
-        const typeBadge = item.agencyType === '어린이급식소'
-          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-          : 'bg-teal-50 text-teal-800 border-teal-200';
-
         return `
           <article onclick="openDetailById('${item.id}')"
             class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition cursor-pointer flex flex-col group">
             <div class="relative aspect-[4/3] bg-slate-100 border-b border-slate-200 overflow-hidden">
-              <img src="${thumb}" alt="${escapeHtml(item.agencyName)} 활동지" class="w-full h-full object-contain bg-white p-1.5 group-hover:scale-[1.02] transition" />
+              <img src="${thumb}" alt="${escapeHtml(item.agencyName)}" class="w-full h-full object-contain bg-white p-1.5 group-hover:scale-[1.02] transition" />
               <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1">
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${typeBadge}">${escapeHtml(item.agencyType)}</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">${escapeHtml(item.agencyType)}</span>
                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/95 text-slate-700 border border-slate-200">${m.short}</span>
               </div>
-              ${item.images && item.images.length > 1 ? `<span class="absolute top-2.5 right-2.5 text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-900/75 text-white">${item.images.length}장</span>` : ''}
-              <div class="absolute bottom-2.5 right-2.5 bg-teal-800/90 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow-xs">
-                득표 ${vCount}표
-              </div>
+              <div class="absolute bottom-2.5 right-2.5 bg-teal-800/90 text-white text-xs font-extrabold px-3 py-1 rounded-full">득표 ${vCount}표</div>
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between space-y-2.5">
               <div>
@@ -1178,8 +2043,7 @@
                 <p class="text-xs sm:text-sm font-semibold text-slate-700 mt-1 line-clamp-2">${escapeHtml(item.tipTitle)}</p>
               </div>
               <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-teal-700">
-                <span>활동지 상세 보기</span>
-                <span>→</span>
+                <span>활동지 상세 보기</span><span>→</span>
               </div>
             </div>
           </article>`;
@@ -1188,25 +2052,19 @@
 
     function openDetailById(id) {
       const found = store.submissions.find((s) => s.id === id);
-      if (found) openDetailModalInternal(found, true, 0);
-    }
-
-    function openDetailModalInternal(item, showVoteBtn, startIdx = 0) {
-      detailEntry = item;
-      detailPageIdx = startIdx;
+      if (!found) return;
+      detailEntry = found;
+      detailPageIdx = 0;
       detailZoom = 1;
-
-      const m = MISSIONS[item.missionId] || MISSIONS['1차'];
+      const m = MISSIONS[found.missionId] || MISSIONS['1차'];
       document.getElementById('detail-badges').innerHTML = `
-        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">${escapeHtml(item.agencyType)}</span>
-        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">${m.full}</span>
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">${escapeHtml(found.agencyType)}</span>
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">${m.label} · ${m.recordTitle}</span>
       `;
-      document.getElementById('detail-title').textContent = item.agencyName;
-      document.getElementById('detail-tip-title').textContent = item.tipTitle || '';
-      document.getElementById('detail-pledge').textContent = item.pledge ? `“${item.pledge}”` : '-';
-      document.getElementById('detail-votes').textContent = item.id ? `${getVoteCount(item.id)}표` : '-';
-      document.getElementById('btn-detail-go-vote').classList.toggle('hidden', !showVoteBtn);
-
+      document.getElementById('detail-title').textContent = found.agencyName;
+      document.getElementById('detail-tip-title').textContent = found.tipTitle || '';
+      document.getElementById('detail-pledge').textContent = found.pledge ? `“${found.pledge}”` : '-';
+      document.getElementById('detail-votes').textContent = `${getVoteCount(found.id)}표`;
       updateDetailImageView();
       document.getElementById('modal-detail').classList.remove('hidden');
     }
@@ -1224,25 +2082,38 @@
     function changeDetailPage(delta) {
       const imgs = (detailEntry && detailEntry.images) || [];
       const next = detailPageIdx + delta;
-      if (next >= 0 && next < imgs.length) {
-        detailPageIdx = next;
-        detailZoom = 1;
-        updateDetailImageView();
-      }
+      if (next >= 0 && next < imgs.length) { detailPageIdx = next; detailZoom = 1; updateDetailImageView(); }
     }
 
     function zoomDetailImage(delta) {
-      if (delta === 0) detailZoom = 1;
-      else detailZoom = Math.min(2.2, Math.max(0.6, +(detailZoom + delta).toFixed(1)));
+      detailZoom = delta === 0 ? 1 : Math.min(2.2, Math.max(0.6, +(detailZoom + delta).toFixed(1)));
       updateDetailImageView();
     }
 
-    function goVoteFromDetail() {
-      closeModal('modal-detail');
-      switchView('vote');
+    function goVoteFromDetail() { closeModal('modal-detail'); switchView('vote'); }
+
+    // ==================== 8. 기관별 온라인 투표 (투표 기간 연동) ====================
+    function renderVoteView() {
+      const { voteStart, voteEnd } = store.schedule;
+      const st = getPeriodStatus(voteStart, voteEnd);
+      const lockedBox = document.getElementById('vote-locked-box');
+      const openArea = document.getElementById('vote-open-area');
+
+      if (!st.active) {
+        lockedBox.classList.remove('hidden');
+        openArea.classList.add('hidden');
+        document.getElementById('vote-locked-badge').textContent = st.label;
+        document.getElementById('vote-locked-title').textContent = st.code === 'upcoming' ? '온라인 투표가 곧 시작됩니다' : '온라인 투표가 마감되었습니다';
+        document.getElementById('vote-locked-period').textContent = `투표 기간: ${fmtDot(voteStart)} ~ ${fmtDot(voteEnd)}`;
+        return;
+      }
+
+      lockedBox.classList.add('hidden');
+      openArea.classList.remove('hidden');
+      document.getElementById('vote-active-period-text').textContent = `투표 기간: ${fmtDot(voteStart)} ~ ${fmtDot(voteEnd)}`;
+      renderVoteSection();
     }
 
-    // ==================== 7. 기관별 온라인 투표 ====================
     function renderVoteDemoHint() {
       const hintBox = document.getElementById('vote-demo-hint');
       const available = store.authCodes.filter((c) => !c.hasVoted).slice(0, 4);
@@ -1262,23 +2133,17 @@
 
     async function verifyAgencyCode() {
       const raw = (document.getElementById('vote-auth-input').value || '').trim().toUpperCase();
-      if (!raw) {
-        await openCustomModal({ title: '입력 확인', message: '기관별 고유 인증번호를 입력해 주세요.' });
-        return;
-      }
-
+      if (!raw) { await openCustomModal({ title: '입력 확인', message: '기관별 고유 인증번호를 입력해 주세요.' }); return; }
       const found = store.authCodes.find((c) => (c.code || '').toUpperCase() === raw);
       const statusBox = document.getElementById('vote-auth-status');
-
       if (!found) {
         verifiedAuthCode = null;
         statusBox.className = 'rounded-xl p-4 border bg-rose-50 border-rose-200 text-rose-800 text-sm font-semibold';
-        statusBox.innerHTML = '등록되지 않은 인증번호입니다. 센터에서 발급받은 고유 인증번호를 확인해 주세요.';
+        statusBox.textContent = '등록되지 않은 인증번호입니다. 센터에서 발급받은 고유 인증번호를 확인해 주세요.';
         statusBox.classList.remove('hidden');
         document.getElementById('vote-candidates-section').classList.add('hidden');
         return;
       }
-
       verifiedAuthCode = found;
       renderVoteSection();
     }
@@ -1288,72 +2153,49 @@
       const statusBox = document.getElementById('vote-auth-status');
       const candSection = document.getElementById('vote-candidates-section');
       const candGrid = document.getElementById('vote-candidates-grid');
-
       if (!verifiedAuthCode) return;
+
       verifiedAuthCode = store.authCodes.find((c) => c.id === verifiedAuthCode.id) || null;
-      if (!verifiedAuthCode) {
-        statusBox.classList.add('hidden');
-        candSection.classList.add('hidden');
-        return;
-      }
+      if (!verifiedAuthCode) { statusBox.classList.add('hidden'); candSection.classList.add('hidden'); return; }
 
       statusBox.classList.remove('hidden');
-
       if (verifiedAuthCode.hasVoted) {
         const existingVote = store.votes.find((v) => v.authCode === verifiedAuthCode.code);
-        const votedTargetName = existingVote ? `${existingVote.targetAgencyName} (${MISSIONS[existingVote.targetMissionId]?.short || ''})` : '선택한 우수사례';
         statusBox.className = 'rounded-xl p-4 border bg-amber-50 border-amber-200 text-amber-900 text-sm space-y-1';
         statusBox.innerHTML = `
-          <p class="font-extrabold">인증 확인: ${escapeHtml(verifiedAuthCode.agencyName)} (${escapeHtml(verifiedAuthCode.agencyType)})</p>
+          <p class="font-extrabold">인증 확인: ${escapeHtml(verifiedAuthCode.agencyName)}</p>
           <p class="font-semibold">이미 투표를 완료하신 기관입니다. (중복 투표 불가)</p>
-          <p class="text-xs text-amber-800">기존 투표 내역: <strong>${escapeHtml(votedTargetName)}</strong></p>
+          <p class="text-xs text-amber-800">투표 완료 대상: <strong>${escapeHtml(existingVote ? existingVote.targetAgencyName : '-')}</strong></p>
         `;
         candSection.classList.add('hidden');
         return;
       }
 
       statusBox.className = 'rounded-xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-900 text-sm';
-      statusBox.innerHTML = `
-        <p class="font-extrabold">기관 인증 완료: ${escapeHtml(verifiedAuthCode.agencyName)} (${escapeHtml(verifiedAuthCode.agencyType)})</p>
-        <p class="text-xs text-emerald-800 mt-0.5">아래 승인된 우수사례 중 가장 따라 해보고 싶은 사례 1곳을 선택하여 투표해 주세요.</p>
-      `;
+      statusBox.innerHTML = `<p class="font-extrabold">기관 인증 완료: ${escapeHtml(verifiedAuthCode.agencyName)} (${escapeHtml(verifiedAuthCode.agencyType)})</p>`;
 
       const approved = store.submissions.filter((s) => s.status === 'approved');
       candSection.classList.remove('hidden');
-
-      if (approved.length === 0) {
-        candGrid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">투표 가능한 승인 완료 사례가 아직 없습니다.</div>`;
-        return;
-      }
-
-      const normMyAgency = verifiedAuthCode.agencyName.replace(/\s+/g, '');
+      const normMy = verifiedAuthCode.agencyName.replace(/\s+/g, '');
 
       candGrid.innerHTML = approved.map((item) => {
-        const isOwn = item.agencyName.replace(/\s+/g, '') === normMyAgency;
+        const isOwn = item.agencyName.replace(/\s+/g, '') === normMy;
         const m = MISSIONS[item.missionId] || MISSIONS['1차'];
         const thumb = (item.images && item.images[0]) || '';
-
         return `
-          <article class="bg-white rounded-2xl border ${isOwn ? 'border-slate-200 opacity-75' : 'border-slate-200 hover:border-teal-400'} overflow-hidden shadow-xs flex flex-col">
+          <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col ${isOwn ? 'opacity-75' : 'hover:border-teal-400'}">
             <div class="relative aspect-[4/3] bg-slate-100 border-b border-slate-200 cursor-pointer" onclick="openDetailById('${item.id}')">
               <img src="${thumb}" alt="${escapeHtml(item.agencyName)}" class="w-full h-full object-contain bg-white p-1.5" />
-              ${isOwn ? `<div class="absolute inset-0 bg-slate-900/45 flex items-center justify-center"><span class="px-3.5 py-1.5 rounded-full bg-rose-600 text-white text-xs font-extrabold shadow">본인 기관 투표 불가</span></div>` : ''}
+              ${isOwn ? `<div class="absolute inset-0 bg-slate-900/45 flex items-center justify-center"><span class="px-3.5 py-1.5 rounded-full bg-rose-600 text-white text-xs font-extrabold">본인 기관 투표 불가</span></div>` : ''}
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
               <div>
-                <div class="flex items-center gap-1.5 mb-1">
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${escapeHtml(item.agencyType)}</span>
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700">${m.short}</span>
-                </div>
-                <h4 class="text-base font-extrabold text-slate-900">${escapeHtml(item.agencyName)}</h4>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700">${m.short}</span>
+                <h4 class="text-base font-extrabold text-slate-900 mt-1">${escapeHtml(item.agencyName)}</h4>
                 <p class="text-xs text-slate-600 mt-1 line-clamp-2">${escapeHtml(item.tipTitle)}</p>
               </div>
               <button type="button" ${isOwn ? 'disabled' : `onclick="submitVote('${item.id}')"`}
-                class="w-full py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition ${
-                  isOwn
-                    ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                    : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs'
-                }">
+                class="w-full py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition ${isOwn ? 'bg-slate-200 text-slate-500 cursor-not-allowed' : 'bg-emerald-600 hover:bg-emerald-700 text-white'}">
                 ${isOwn ? '본인 기관 투표 불가' : '이 사례에 투표하기'}
               </button>
             </div>
@@ -1365,15 +2207,13 @@
       if (!verifiedAuthCode) return;
       const target = store.submissions.find((s) => s.id === submissionId);
       if (!target) return;
-
       if (target.agencyName.replace(/\s+/g, '') === verifiedAuthCode.agencyName.replace(/\s+/g, '')) {
         await openCustomModal({ title: '투표 불가', message: '본인 기관이 제출한 사례에는 투표할 수 없습니다.' });
         return;
       }
-
       const ok = await openCustomModal({
         title: '최종 투표 확인',
-        message: `[${target.agencyName}]의 우수사례에 투표하시겠습니까?\n\n투표 완료 후에는 변경하거나 다시 투표할 수 없습니다.`,
+        message: `[${target.agencyName}]의 우수사례에 투표하시겠습니까?\n완료 후에는 변경할 수 없습니다.`,
         showCancel: true,
         okText: '투표 확정'
       });
@@ -1390,19 +2230,13 @@
         targetMissionId: target.missionId,
         votedAt: now
       });
-
       const codeObj = store.authCodes.find((c) => c.id === verifiedAuthCode.id);
-      if (codeObj) {
-        codeObj.hasVoted = true;
-        codeObj.votedAt = now;
-        codeObj.votedSubmissionId = target.id;
-      }
-
+      if (codeObj) { codeObj.hasVoted = true; codeObj.votedAt = now; }
       saveStore();
       showToast('소중한 투표가 정상적으로 완료되었습니다!');
     }
 
-    // ==================== 8. 투표 결과 및 우수사례 ====================
+    // ==================== 9. 투표 결과 및 우수사례 ====================
     function setResultTab(tab) {
       resultTab = tab;
       document.querySelectorAll('.rtab-btn').forEach((b) => {
@@ -1410,92 +2244,96 @@
           ? 'rtab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-teal-700 text-white'
           : 'rtab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-white/70';
       });
-      renderResults();
+      renderResultsView();
     }
 
-    function renderResults() {
+    function renderResultsView() {
+      // 차수별 참여 현황 요약
+      document.getElementById('results-round-summary').innerHTML = ['1차', '2차', '3차'].map((rid) => {
+        const subCnt = store.submissions.filter((s) => s.missionId === rid).length;
+        const actCnt = store.activityLogs.filter((a) => a.roundId === rid).length;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-teal-700">${MISSIONS[rid].label}</p>
+              <p class="text-sm font-extrabold text-slate-900 mt-0.5">${MISSIONS[rid].short}</p>
+            </div>
+            <div class="text-right text-xs font-bold text-slate-600">
+              <p>활동지 <span class="text-teal-700">${actCnt}건</span></p>
+              <p>기록지 <span class="text-emerald-700">${subCnt}건</span></p>
+            </div>
+          </div>`;
+      }).join('');
+
       const list = store.submissions
         .filter((s) => s.status === 'approved' && (resultTab === '전체' || s.agencyType === resultTab))
         .map((s) => ({ ...s, voteCount: getVoteCount(s.id) }))
         .sort((a, b) => b.voteCount - a.voteCount || (a.createdAt || 0) - (b.createdAt || 0));
 
-      const totalVotesInTab = list.reduce((sum, s) => sum + s.voteCount, 0);
-      document.getElementById('results-total-votes-badge').textContent = `총 ${totalVotesInTab}표`;
+      const totalVotes = list.reduce((sum, s) => sum + s.voteCount, 0);
+      document.getElementById('results-total-votes-badge').textContent = `총 ${totalVotes}표`;
 
       const hlGrid = document.getElementById('results-highlight-grid');
       const top6 = list.slice(0, 6);
-
-      if (top6.length === 0) {
-        hlGrid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">집계된 우수사례가 없습니다.</div>`;
-      } else {
-        hlGrid.innerHTML = top6.map((item, idx) => {
-          const rank = idx + 1;
-          const award = rank === 1 ? { label: '최우수', cls: 'bg-amber-100 text-amber-900 border-amber-300' }
-            : rank <= 3 ? { label: '우수', cls: 'bg-emerald-100 text-emerald-900 border-emerald-300' }
-            : { label: '장려', cls: 'bg-teal-50 text-teal-800 border-teal-200' };
-          const thumb = (item.images && item.images[0]) || '';
-
-          return `
-            <div onclick="openDetailById('${item.id}')" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs hover:shadow-md transition cursor-pointer flex gap-3.5 items-center">
-              <img src="${thumb}" alt="${escapeHtml(item.agencyName)}" class="w-20 h-20 rounded-xl object-cover border border-slate-200 shrink-0 bg-slate-50" />
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5 mb-1">
-                  <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full border ${award.cls}">${award.label} (${rank}위)</span>
-                  <span class="text-xs font-extrabold text-emerald-700 ml-auto">${item.voteCount}표</span>
+      hlGrid.innerHTML = top6.length === 0
+        ? `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">집계된 우수사례가 없습니다.</div>`
+        : top6.map((item, idx) => {
+            const rank = idx + 1;
+            const award = rank === 1 ? { label: '최우수', cls: 'bg-amber-100 text-amber-900 border-amber-300' }
+              : rank <= 3 ? { label: '우수', cls: 'bg-emerald-100 text-emerald-900 border-emerald-300' }
+              : { label: '장려', cls: 'bg-teal-50 text-teal-800 border-teal-200' };
+            return `
+              <div onclick="openDetailById('${item.id}')" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs hover:shadow-md transition cursor-pointer flex gap-3.5 items-center">
+                <img src="${(item.images && item.images[0]) || ''}" alt="${escapeHtml(item.agencyName)}" class="w-16 h-16 rounded-xl object-cover border border-slate-200 shrink-0 bg-slate-50" />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 mb-1">
+                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full border ${award.cls}">${award.label} (${rank}위)</span>
+                    <span class="text-xs font-extrabold text-emerald-700 ml-auto">${item.voteCount}표</span>
+                  </div>
+                  <p class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(item.agencyName)}</p>
+                  <p class="text-xs text-slate-600 truncate mt-0.5">${escapeHtml(item.tipTitle)}</p>
                 </div>
-                <p class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(item.agencyName)}</p>
-                <p class="text-xs text-slate-600 truncate mt-0.5">${escapeHtml(item.tipTitle)}</p>
-              </div>
-            </div>`;
-        }).join('');
-      }
+              </div>`;
+          }).join('');
 
       const rankList = document.getElementById('results-ranking-list');
-      if (list.length === 0) {
-        rankList.innerHTML = `<p class="text-center text-sm text-slate-400 py-6">등록된 순위 데이터가 없습니다.</p>`;
-        return;
-      }
-
-      rankList.innerHTML = list.map((item, idx) => {
-        const rank = idx + 1;
-        const pct = totalVotesInTab > 0 ? Math.round((item.voteCount / totalVotesInTab) * 100) : 0;
-        const m = MISSIONS[item.missionId] || MISSIONS['1차'];
-
-        return `
-          <div onclick="openDetailById('${item.id}')" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-400 hover:bg-slate-50/70 transition cursor-pointer space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-7 h-7 rounded-lg bg-teal-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0">${rank}</span>
-                <div class="min-w-0">
-                  <p class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(item.agencyName)} <span class="text-xs font-normal text-slate-500">(${escapeHtml(item.agencyType)} · ${m.short})</span></p>
-                  <p class="text-xs text-slate-600 truncate">${escapeHtml(item.tipTitle)}</p>
+      rankList.innerHTML = list.length === 0
+        ? `<p class="text-center text-sm text-slate-400 py-6">등록된 순위 데이터가 없습니다.</p>`
+        : list.map((item, idx) => {
+            const pct = totalVotes > 0 ? Math.round((item.voteCount / totalVotes) * 100) : 0;
+            return `
+              <div onclick="openDetailById('${item.id}')" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-400 transition cursor-pointer space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-7 h-7 rounded-lg bg-teal-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+                    <div class="min-w-0">
+                      <p class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(item.agencyName)} <span class="text-xs font-normal text-slate-500">(${escapeHtml(item.agencyType)} · ${item.missionId})</span></p>
+                      <p class="text-xs text-slate-600 truncate">${escapeHtml(item.tipTitle)}</p>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="text-sm font-extrabold text-emerald-700">${item.voteCount}표</span>
+                    <span class="text-xs text-slate-500 ml-1">(${pct}%)</span>
+                  </div>
                 </div>
-              </div>
-              <div class="text-right shrink-0">
-                <span class="text-sm font-extrabold text-emerald-700">${item.voteCount}표</span>
-                <span class="text-xs text-slate-500 ml-1">(${pct}%)</span>
-              </div>
-            </div>
-            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-              <div class="h-full bg-gradient-to-r from-teal-700 to-emerald-500 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
-            </div>
-          </div>`;
-      }).join('');
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-teal-700 to-emerald-500 rounded-full" style="width: ${pct}%"></div>
+                </div>
+              </div>`;
+          }).join('');
     }
 
-    // ==================== 9. 센터 관리자 페이지 ====================
+    // ==================== 10. 센터 관리자 페이지 ====================
     function handleAdminLogin() {
       const idVal = document.getElementById('admin-id-input').value.trim();
       const pwVal = document.getElementById('admin-pw-input').value.trim();
       const errEl = document.getElementById('admin-login-err');
-
       if (idVal === 'pajuadmin' && pwVal === '2027') {
         isAdminLoggedIn = true;
         sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
         errEl.classList.add('hidden');
         document.getElementById('admin-login-box').classList.add('hidden');
         document.getElementById('admin-panel').classList.remove('hidden');
-        document.getElementById('admin-id-input').value = '';
         document.getElementById('admin-pw-input').value = '';
         renderAdminViews();
       } else {
@@ -1512,7 +2350,7 @@
 
     function switchAdminTab(tab) {
       adminTab = tab;
-      ['submissions', 'codes', 'data'].forEach((t) => {
+      ['schedule', 'submissions', 'activities', 'codes'].forEach((t) => {
         document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
       });
       document.querySelectorAll('.atab-btn').forEach((b) => {
@@ -1523,61 +2361,129 @@
       renderAdminViews();
     }
 
-    function setSubStatusFilter(st) {
-      subStatusFilter = st;
-      document.querySelectorAll('.sfilter-btn').forEach((b) => {
-        b.className = b.dataset.sfilter === st
-          ? 'sfilter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white'
-          : 'sfilter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700';
-      });
-      renderAdminSubmissions();
-    }
-
     function renderAdminViews() {
-      const pendingCnt = store.submissions.filter((s) => s.status === 'pending').length;
-      document.getElementById('badge-pending-count').textContent = pendingCnt;
+      document.getElementById('badge-pending-count').textContent = store.submissions.filter((s) => s.status === 'pending').length;
+      const s = store.schedule;
+      document.getElementById('sch-m1-start').value = s.m1Start;
+      document.getElementById('sch-m1-end').value = s.m1End;
+      document.getElementById('sch-m2-start').value = s.m2Start;
+      document.getElementById('sch-m2-end').value = s.m2End;
+      document.getElementById('sch-m3-start').value = s.m3Start;
+      document.getElementById('sch-m3-end').value = s.m3End;
+      document.getElementById('sch-gallery-open').value = s.galleryOpen;
+      document.getElementById('sch-vote-start').value = s.voteStart;
+      document.getElementById('sch-vote-end').value = s.voteEnd;
+
       renderAdminSubmissions();
+      renderAdminActivities();
       renderAdminCodes();
       renderAdminVotes();
     }
 
+    function saveScheduleSettings() {
+      store.schedule = {
+        m1Start: document.getElementById('sch-m1-start').value,
+        m1End: document.getElementById('sch-m1-end').value,
+        m2Start: document.getElementById('sch-m2-start').value,
+        m2End: document.getElementById('sch-m2-end').value,
+        m3Start: document.getElementById('sch-m3-start').value,
+        m3End: document.getElementById('sch-m3-end').value,
+        galleryOpen: document.getElementById('sch-gallery-open').value,
+        voteStart: document.getElementById('sch-vote-start').value,
+        voteEnd: document.getElementById('sch-vote-end').value
+      };
+      saveStore();
+      showToast('운영 일정이 저장되어 모든 화면에 즉시 반영되었습니다.');
+    }
+
+    function applySchedulePreset(type) {
+      const now = new Date();
+      if (type === 'openAll') {
+        store.schedule = {
+          m1Start: addDays(now, -5), m1End: addDays(now, 30),
+          m2Start: addDays(now, -5), m2End: addDays(now, 30),
+          m3Start: addDays(now, -5), m3End: addDays(now, 30),
+          galleryOpen: addDays(now, -1),
+          voteStart: addDays(now, -1), voteEnd: addDays(now, 30)
+        };
+        saveStore();
+        showToast('전체 기간 즉시 열기(시연용) 일정이 적용되었습니다.');
+      } else if (type === 'staged') {
+        store.schedule = {
+          m1Start: addDays(now, -5), m1End: addDays(now, 10),
+          m2Start: addDays(now, 11), m2End: addDays(now, 25),
+          m3Start: addDays(now, 26), m3End: addDays(now, 40),
+          galleryOpen: addDays(now, 7),
+          voteStart: addDays(now, 10), voteEnd: addDays(now, 20)
+        };
+        saveStore();
+        showToast('오픈 전/단계별 미리보기 일정이 적용되었습니다.');
+      } else {
+        store.schedule = {
+          m1Start: '2027-04-01', m1End: '2027-05-31',
+          m2Start: '2027-06-01', m2End: '2027-07-31',
+          m3Start: '2027-08-01', m3End: '2027-09-30',
+          galleryOpen: '2027-10-01',
+          voteStart: '2027-10-11', voteEnd: '2027-10-25'
+        };
+        saveStore();
+        showToast('2027년 정규 일정이 적용되었습니다.');
+      }
+    }
+
+    function setSubStatusFilter(st) {
+      subStatusFilter = st;
+      document.querySelectorAll('.sfilter-btn').forEach((b) => {
+        b.className = b.dataset.sfilter === st
+          ? 'sfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white'
+          : 'sfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700';
+      });
+      renderAdminSubmissions();
+    }
+
+    function setSubRoundFilter(rid) {
+      subRoundFilter = rid;
+      document.querySelectorAll('.srfilter-btn').forEach((b) => {
+        b.className = b.dataset.srfilter === rid
+          ? 'srfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white'
+          : 'srfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700';
+      });
+      renderAdminSubmissions();
+    }
+
     function renderAdminSubmissions() {
       const wrap = document.getElementById('admin-submissions-list');
-      const filtered = store.submissions.filter((s) => subStatusFilter === 'all' || s.status === subStatusFilter);
-
+      const filtered = store.submissions.filter((s) =>
+        (subStatusFilter === 'all' || s.status === subStatusFilter) &&
+        (subRoundFilter === '전체' || s.missionId === subRoundFilter)
+      );
       if (filtered.length === 0) {
-        wrap.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">해당 상태의 제출 사례가 없습니다.</div>`;
+        wrap.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">해당 조건의 제출 자료가 없습니다.</div>`;
         return;
       }
-
+      const stMap = {
+        pending: { label: '승인 대기', cls: 'bg-amber-100 text-amber-800' },
+        approved: { label: '승인 완료', cls: 'bg-emerald-100 text-emerald-800' },
+        rejected: { label: '반려', cls: 'bg-rose-100 text-rose-800' }
+      };
       wrap.innerHTML = filtered.map((item) => {
-        const statusMap = {
-          pending: { label: '승인대기', cls: 'bg-amber-100 text-amber-800' },
-          approved: { label: '승인완료(공개)', cls: 'bg-emerald-100 text-emerald-800' },
-          rejected: { label: '반려', cls: 'bg-rose-100 text-rose-800' }
-        };
-        const st = statusMap[item.status] || statusMap.pending;
-        const thumb = (item.images && item.images[0]) || '';
-        const m = MISSIONS[item.missionId] || MISSIONS['1차'];
-
+        const st = stMap[item.status] || stMap.pending;
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row gap-4">
-            <img src="${thumb}" alt="제출 이미지" onclick="openDetailById('${item.id}')"
-              class="w-full sm:w-36 h-40 object-contain rounded-xl border border-slate-200 bg-slate-50 cursor-pointer shrink-0" />
-            <div class="flex-1 space-y-2">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col sm:flex-row gap-4">
+            <img src="${(item.images && item.images[0]) || ''}" onclick="openDetailById('${item.id}')"
+              class="w-full sm:w-32 h-36 object-contain rounded-xl border border-slate-200 bg-slate-50 cursor-pointer shrink-0" />
+            <div class="flex-1 space-y-1.5">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${st.cls}">${st.label}</span>
-                <span class="text-xs font-bold text-slate-500">${escapeHtml(item.agencyType)} · ${m.short}</span>
+                <span class="text-xs font-bold text-teal-700">${item.missionId} · ${escapeHtml(item.agencyType)}</span>
                 <span class="text-xs text-slate-400 ml-auto">${item.createdAt ? new Date(item.createdAt).toLocaleString('ko-KR') : ''}</span>
               </div>
-              <h4 class="text-base font-extrabold text-slate-900">${escapeHtml(item.agencyName)} <span class="text-xs font-normal text-slate-500">(${escapeHtml(item.manager || '-')} / ${escapeHtml(item.contact || '-')})</span></h4>
+              <h4 class="text-base font-extrabold text-slate-900">${escapeHtml(item.agencyName)} <span class="text-xs font-normal text-slate-500">(${escapeHtml(item.manager || '-')})</span></h4>
               <p class="text-sm font-bold text-slate-800">${escapeHtml(item.tipTitle)}</p>
-              <p class="text-xs text-slate-600">위생 다짐: ${escapeHtml(item.pledge)}</p>
               ${item.status === 'rejected' && item.rejectReason ? `<p class="text-xs font-bold text-rose-600">반려 사유: ${escapeHtml(item.rejectReason)}</p>` : ''}
-
               <div class="flex flex-wrap gap-2 pt-2">
-                <button type="button" onclick="openDetailById('${item.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">이미지 미리보기</button>
-                ${item.status !== 'approved' ? `<button type="button" onclick="updateSubmissionStatus('${item.id}', 'approved')" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">승인 (공개)</button>` : ''}
+                <button type="button" onclick="openDetailById('${item.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">미리보기</button>
+                ${item.status !== 'approved' ? `<button type="button" onclick="updateSubmissionStatus('${item.id}','approved')" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">승인</button>` : ''}
                 ${item.status !== 'rejected' ? `<button type="button" onclick="rejectSubmission('${item.id}')" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">반려</button>` : ''}
                 <button type="button" onclick="deleteSubmission('${item.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold ml-auto">삭제</button>
               </div>
@@ -1587,101 +2493,82 @@
     }
 
     function updateSubmissionStatus(id, status, rejectReason = '') {
-      const target = store.submissions.find((s) => s.id === id);
-      if (!target) return;
-      target.status = status;
-      target.rejectReason = rejectReason;
+      const t = store.submissions.find((s) => s.id === id);
+      if (!t) return;
+      t.status = status; t.rejectReason = rejectReason;
       saveStore();
-      showToast(status === 'approved' ? '승인 완료! 온라인 공유관에 공개되었습니다.' : '반려 처리되었습니다.');
+      showToast(status === 'approved' ? '승인 완료되었습니다.' : '반려 처리되었습니다.');
     }
 
     async function rejectSubmission(id) {
-      const reason = await openCustomModal({
-        title: '반려 사유 입력',
-        message: '해당 활동지를 반려하는 사유를 입력해 주세요.',
-        showCancel: true,
-        showInput: true,
-        inputPlaceholder: '예: 이미지가 흐려 내용 확인이 어렵습니다.',
-        okText: '반려 확정'
-      });
+      const reason = await openCustomModal({ title: '반려 사유 입력', message: '반려 사유를 입력해 주세요.', showCancel: true, showInput: true, inputPlaceholder: '예: 사진 식별 불가', okText: '반려 확정' });
       if (reason === null) return;
       updateSubmissionStatus(id, 'rejected', reason || '검토 기준 미충족');
     }
 
     async function deleteSubmission(id) {
-      const ok = await openCustomModal({
-        title: '제출 사례 삭제',
-        message: '이 제출 사례를 영구 삭제하시겠습니까?',
-        showCancel: true,
-        okText: '삭제'
-      });
+      const ok = await openCustomModal({ title: '삭제 확인', message: '이 제출 자료를 삭제하시겠습니까?', showCancel: true, okText: '삭제' });
       if (!ok) return;
       store.submissions = store.submissions.filter((s) => s.id !== id);
       saveStore();
-      showToast('제출 사례가 삭제되었습니다.');
+      showToast('삭제되었습니다.');
+    }
+
+    function renderAdminActivities() {
+      const tbody = document.getElementById('admin-activities-tbody');
+      if (store.activityLogs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-slate-400">활동지 참여 기록이 없습니다.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = store.activityLogs.map((a) => `
+        <tr>
+          <td class="py-2.5 px-3 text-xs text-slate-500">${a.createdAt ? new Date(a.createdAt).toLocaleString('ko-KR') : '-'}</td>
+          <td class="py-2.5 px-3 font-bold text-teal-800">${escapeHtml(a.roundId)} · ${escapeHtml(a.activityName)}</td>
+          <td class="py-2.5 px-3 font-bold text-slate-800">${escapeHtml(a.agencyName)}</td>
+          <td class="py-2.5 px-3 text-xs text-slate-600">${escapeHtml(a.agencyType)}</td>
+          <td class="py-2.5 px-3 text-center font-extrabold text-emerald-700">${escapeHtml(a.scoreText)}</td>
+        </tr>
+      `).join('');
     }
 
     function generateUniqueCode() {
       const existing = new Set(store.authCodes.map((c) => c.code));
       let code = '';
-      do {
-        code = 'PJ-2027-' + Math.floor(1000 + Math.random() * 9000);
-      } while (existing.has(code));
+      do { code = 'PJ-2027-' + Math.floor(1000 + Math.random() * 9000); } while (existing.has(code));
       return code;
     }
 
     function issueSingleAuthCode() {
       const agencyName = document.getElementById('new-code-agency').value.trim();
       const agencyType = document.getElementById('new-code-type').value;
-      if (!agencyName) {
-        showToast('기관명을 입력해 주세요.');
-        return;
-      }
+      if (!agencyName) { showToast('기관명을 입력해 주세요.'); return; }
       const code = generateUniqueCode();
-      store.authCodes.push({
-        id: makeId('code'),
-        code,
-        agencyName,
-        agencyType,
-        hasVoted: false,
-        createdAt: Date.now()
-      });
+      store.authCodes.push({ id: makeId('code'), code, agencyName, agencyType, hasVoted: false, createdAt: Date.now() });
       saveStore();
       document.getElementById('new-code-agency').value = '';
-      showToast(`${agencyName} 인증번호(${code})가 발급되었습니다.`);
+      showToast(`${agencyName} 인증번호(${code}) 발급 완료`);
     }
 
     function renderAdminCodes() {
       const tbody = document.getElementById('admin-codes-tbody');
-      if (store.authCodes.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-slate-400">발급된 인증번호가 없습니다.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = store.authCodes.map((c) => `
-        <tr>
-          <td class="py-2.5 px-3 font-mono font-extrabold text-teal-800">${escapeHtml(c.code)}</td>
-          <td class="py-2.5 px-3 font-bold text-slate-800">${escapeHtml(c.agencyName)}</td>
-          <td class="py-2.5 px-3 text-xs text-slate-600">${escapeHtml(c.agencyType)}</td>
-          <td class="py-2.5 px-3 text-center">
-            ${c.hasVoted
-              ? '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">투표 완료</span>'
-              : '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">미투표</span>'}
-          </td>
-          <td class="py-2.5 px-3 text-center space-x-2">
-            <button type="button" onclick="copyAuthCode('${c.code}')" class="text-xs font-bold text-teal-700 hover:underline">복사</button>
-            <button type="button" onclick="deleteAuthCode('${c.id}')" class="text-xs font-bold text-rose-600 hover:underline">삭제</button>
-          </td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = store.authCodes.length === 0
+        ? `<tr><td colspan="5" class="py-8 text-center text-xs text-slate-400">발급된 인증번호가 없습니다.</td></tr>`
+        : store.authCodes.map((c) => `
+          <tr>
+            <td class="py-2.5 px-3 font-mono font-extrabold text-teal-800">${escapeHtml(c.code)}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-800">${escapeHtml(c.agencyName)}</td>
+            <td class="py-2.5 px-3 text-xs text-slate-600">${escapeHtml(c.agencyType)}</td>
+            <td class="py-2.5 px-3 text-center">${c.hasVoted ? '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">투표 완료</span>' : '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">미투표</span>'}</td>
+            <td class="py-2.5 px-3 text-center space-x-2">
+              <button type="button" onclick="copyAuthCode('${c.code}')" class="text-xs font-bold text-teal-700 hover:underline">복사</button>
+              <button type="button" onclick="deleteAuthCode('${c.id}')" class="text-xs font-bold text-rose-600 hover:underline">삭제</button>
+            </td>
+          </tr>`).join('');
     }
 
     function copyAuthCode(code) {
       const ta = document.createElement('textarea');
-      ta.value = code;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
+      ta.value = code; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
       showToast(`인증번호 [${code}]가 복사되었습니다.`);
     }
 
@@ -1693,90 +2580,68 @@
 
     function renderAdminVotes() {
       const tbody = document.getElementById('admin-votes-tbody');
-      if (store.votes.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-xs text-slate-400">아직 투표 이력이 없습니다.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = store.votes.map((v) => `
-        <tr>
-          <td class="py-2.5 px-3 text-xs text-slate-500">${v.votedAt ? new Date(v.votedAt).toLocaleString('ko-KR') : '-'}</td>
-          <td class="py-2.5 px-3 font-bold text-slate-800">${escapeHtml(v.voterAgencyName)} <span class="text-xs font-normal text-slate-500">(${escapeHtml(v.voterAgencyType || '')})</span></td>
-          <td class="py-2.5 px-3 font-mono text-xs font-bold text-teal-800">${escapeHtml(v.authCode)}</td>
-          <td class="py-2.5 px-3 text-sm font-semibold text-emerald-800">${escapeHtml(v.targetAgencyName)} (${MISSIONS[v.targetMissionId]?.short || ''})</td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = store.votes.length === 0
+        ? `<tr><td colspan="4" class="py-8 text-center text-xs text-slate-400">투표 이력이 없습니다.</td></tr>`
+        : store.votes.map((v) => `
+          <tr>
+            <td class="py-2.5 px-3 text-xs text-slate-500">${v.votedAt ? new Date(v.votedAt).toLocaleString('ko-KR') : '-'}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-800">${escapeHtml(v.voterAgencyName)}</td>
+            <td class="py-2.5 px-3 font-mono text-xs font-bold text-teal-800">${escapeHtml(v.authCode)}</td>
+            <td class="py-2.5 px-3 text-sm font-semibold text-emerald-800">${escapeHtml(v.targetAgencyName)} (${v.targetMissionId})</td>
+          </tr>`).join('');
     }
 
-    // ==================== 10. 엑셀(.xlsx) 다운로드 및 JSON 백업/복원/초기화 ====================
+    // ==================== 11. 엑셀(.xlsx) 3개 시트 다운로드 & JSON 백업/복원 ====================
     function exportExcelWorkbook() {
-      if (!window.XLSX) {
-        showToast('엑셀 생성 라이브러리를 불러오지 못했습니다.');
-        return;
-      }
+      if (!window.XLSX) { showToast('엑셀 라이브러리를 불러오지 못했습니다.'); return; }
       const wb = window.XLSX.utils.book_new();
 
-      // 시트 1: 1.투표결과_요약
-      const approvedRanked = store.submissions
-        .filter((s) => s.status === 'approved')
-        .map((s) => ({ ...s, voteCount: getVoteCount(s.id) }))
-        .sort((a, b) => b.voteCount - a.voteCount || (a.createdAt || 0) - (b.createdAt || 0));
-
-      const sheet1 = approvedRanked.map((s, idx) => ({
-        '순위': idx + 1,
-        '급식소 유형': s.agencyType,
-        '기관명': s.agencyName,
-        '실천 과제': MISSIONS[s.missionId]?.full || s.missionId,
-        '따라 하기 비결': s.tipTitle,
-        '득표수': s.voteCount
-      }));
-      window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(sheet1.length ? sheet1 : [{ '안내': '집계된 데이터가 없습니다.' }]), '1.투표결과_요약');
-
-      // 시트 2: 2.제출사례_전체목록
-      const sheet2 = store.submissions.map((s, idx) => ({
+      const sheet1 = store.submissions.map((s, idx) => ({
         '연번': idx + 1,
-        '제출 일시': s.createdAt ? new Date(s.createdAt).toLocaleString('ko-KR') : '',
-        '승인 상태': s.status === 'approved' ? '승인완료' : s.status === 'rejected' ? '반려' : '승인대기',
-        '급식소 유형': s.agencyType,
+        '차수': s.missionId,
+        '승인상태': s.status === 'approved' ? '승인완료' : s.status === 'rejected' ? '반려' : '승인대기',
+        '급식소유형': s.agencyType,
         '기관명': s.agencyName,
-        '담당자명': s.manager || '',
-        '연락처': s.contact || '',
-        '실천 과제': MISSIONS[s.missionId]?.short || '',
-        '따라 하기 비결': s.tipTitle,
-        '위생 다짐': s.pledge,
-        '반려 사유': s.rejectReason || ''
+        '따라하기비결': s.tipTitle,
+        '득표수': getVoteCount(s.id),
+        '제출일시': s.createdAt ? new Date(s.createdAt).toLocaleString('ko-KR') : ''
       }));
-      window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(sheet2.length ? sheet2 : [{ '안내': '제출 사례가 없습니다.' }]), '2.제출사례_전체목록');
+      window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(sheet1.length ? sheet1 : [{ '안내': '데이터 없음' }]), '1.실천기록지_득표집계');
 
-      // 시트 3: 3.인증번호_및_투표이력
+      const sheet2 = store.activityLogs.map((a, idx) => ({
+        '연번': idx + 1,
+        '차수': a.roundId,
+        '활동지명': a.activityName,
+        '기관명': a.agencyName,
+        '급식소유형': a.agencyType,
+        '점수_결과': a.scoreText,
+        '참여일시': a.createdAt ? new Date(a.createdAt).toLocaleString('ko-KR') : ''
+      }));
+      window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(sheet2.length ? sheet2 : [{ '안내': '데이터 없음' }]), '2.활동지_참여결과');
+
       const sheet3 = store.authCodes.map((c, idx) => {
         const v = store.votes.find((vt) => vt.authCode === c.code);
         return {
           '연번': idx + 1,
-          '고유 인증번호': c.code,
+          '고유인증번호': c.code,
           '기관명': c.agencyName,
-          '급식소 유형': c.agencyType,
-          '투표 여부': c.hasVoted ? '투표 완료' : '미투표',
-          '선택한 우수사례 기관': v ? v.targetAgencyName : '',
-          '투표 일시': v && v.votedAt ? new Date(v.votedAt).toLocaleString('ko-KR') : ''
+          '급식소유형': c.agencyType,
+          '투표여부': c.hasVoted ? '투표완료' : '미투표',
+          '선택한우수사례': v ? v.targetAgencyName : '',
+          '투표일시': v && v.votedAt ? new Date(v.votedAt).toLocaleString('ko-KR') : ''
         };
       });
-      window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(sheet3.length ? sheet3 : [{ '안내': '발급된 인증번호가 없습니다.' }]), '3.인증번호_및_투표이력');
+      window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(sheet3.length ? sheet3 : [{ '안내': '데이터 없음' }]), '3.인증번호_투표이력');
 
-      const d = new Date();
-      const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
-      window.XLSX.writeFile(wb, `위생더하기_온라인공유관_결과_${ymd}.xlsx`);
-      showToast('엑셀(.xlsx) 파일을 다운로드했습니다.');
+      window.XLSX.writeFile(wb, `위생더하기_온라인공유관_결과_${getTodayYMD().replace(/-/g, '')}.xlsx`);
+      showToast('엑셀(.xlsx) 3개 시트 파일을 다운로드했습니다.');
     }
 
     function backupDataJson() {
       const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const d = new Date();
-      const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
-      a.href = url;
-      a.download = `위생더하기_데이터백업_${ymd}.json`;
-      a.click();
+      a.href = url; a.download = `위생더하기_백업_${getTodayYMD()}.json`; a.click();
       URL.revokeObjectURL(url);
       showToast('JSON 백업 파일을 다운로드했습니다.');
     }
@@ -1785,197 +2650,123 @@
       const file = event.target.files[0];
       if (!file) return;
       try {
-        const text = await file.text();
-        const parsed = JSON.parse(text);
-        if (!Array.isArray(parsed.submissions) || !Array.isArray(parsed.authCodes) || !Array.isArray(parsed.votes)) {
-          throw new Error('올바른 백업 파일 형식이 아닙니다.');
-        }
+        const parsed = JSON.parse(await file.text());
+        if (!Array.isArray(parsed.submissions)) throw new Error('형식 오류');
         store = {
-          submissions: parsed.submissions,
-          authCodes: parsed.authCodes,
-          votes: parsed.votes
+          schedule: Object.assign(createDefaultSchedule(), parsed.schedule || {}),
+          submissions: parsed.submissions || [],
+          activityLogs: parsed.activityLogs || [],
+          authCodes: parsed.authCodes || [],
+          votes: parsed.votes || []
         };
         saveStore();
-        showToast('JSON 백업 데이터를 성공적으로 복원했습니다.');
-      } catch (err) {
-        await openCustomModal({ title: '복원 실패', message: '유효한 위생더하기 JSON 백업 파일이 아닙니다.' });
+        showToast('JSON 백업 데이터를 복원했습니다.');
+      } catch (e) {
+        await openCustomModal({ title: '복원 오류', message: '올바른 위생더하기 백업 JSON 파일이 아닙니다.' });
       } finally {
         event.target.value = '';
       }
     }
 
     async function resetAllData() {
-      const ok = await openCustomModal({
-        title: '전체 데이터 초기화',
-        message: '저장된 모든 제출 사례, 인증번호, 투표 이력이 영구 삭제됩니다.\n정말 초기화하시겠습니까?',
-        showCancel: true,
-        okText: '초기화 실행'
-      });
+      const ok = await openCustomModal({ title: '전체 초기화', message: '저장된 모든 데이터를 초기화하시겠습니까?', showCancel: true, okText: '초기화' });
       if (!ok) return;
-      store = { submissions: [], authCodes: [], votes: [] };
+      store = { schedule: createDefaultSchedule(), submissions: [], activityLogs: [], authCodes: [], votes: [] };
       verifiedAuthCode = null;
       saveStore();
       showToast('모든 데이터가 초기화되었습니다.');
     }
 
-    // ==================== 11. 시연용 예시 데이터 일괄 생성 ====================
+    // ==================== 12. 시연용 예시 데이터 일괄 생성 ====================
     function generateDemoSheetImage(agencyName, agencyType, missionId, tipTitle, pledge) {
       const c = document.createElement('canvas');
-      c.width = 760;
-      c.height = 540;
+      c.width = 720; c.height = 500;
       const ctx = c.getContext('2d');
       const m = MISSIONS[missionId] || MISSIONS['1차'];
-
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, 760, 540);
-      ctx.fillStyle = m.color;
-      ctx.fillRect(0, 0, 760, 14);
-
-      ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 22px "Noto Sans KR", sans-serif';
-      ctx.fillText(`2027년 위생더하기 실천 기록지 (${agencyName})`, 32, 58);
-
-      ctx.fillStyle = m.color;
-      ctx.font = 'bold 15px "Noto Sans KR", sans-serif';
-      ctx.fillText(`${agencyType}  |  ${m.full}`, 32, 86);
-
-      ctx.fillStyle = '#f1f5f9';
-      ctx.fillRect(32, 108, 696, 250);
-      ctx.strokeStyle = '#cbd5e1';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(32, 108, 696, 250);
-
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 720, 500);
+      ctx.fillStyle = m.color; ctx.fillRect(0, 0, 720, 14);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 21px "Noto Sans KR", sans-serif';
+      ctx.fillText(`2027년 위생더하기 ${m.label} 기록지 (${agencyName})`, 28, 54);
+      ctx.fillStyle = m.color; ctx.font = 'bold 14px "Noto Sans KR", sans-serif';
+      ctx.fillText(`${agencyType} | ${m.recordTitle}`, 28, 82);
+      ctx.fillStyle = '#f1f5f9'; ctx.fillRect(28, 102, 664, 230);
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.strokeRect(28, 102, 664, 230);
       for (let i = 0; i < 3; i++) {
-        const bx = 76 + i * 210;
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(bx, 150, 175, 165);
-        ctx.strokeStyle = m.color;
-        ctx.strokeRect(bx, 150, 175, 165);
-        ctx.fillStyle = m.color;
-        ctx.fillRect(bx + 20, 180, 135, 28);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 14px "Noto Sans KR", sans-serif';
-        ctx.fillText('위생 실천 완료', bx + 42, 199);
-        ctx.fillStyle = '#475569';
-        ctx.font = '13px "Noto Sans KR", sans-serif';
-        ctx.fillText('구분 보관·표시', bx + 42, 255);
+        const bx = 56 + i * 208;
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(bx, 138, 180, 158);
+        ctx.strokeStyle = m.color; ctx.strokeRect(bx, 138, 180, 158);
+        ctx.fillStyle = m.color; ctx.fillRect(bx + 20, 165, 140, 28);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px "Noto Sans KR", sans-serif';
+        ctx.fillText('현장 실천 완료', bx + 46, 184);
+        ctx.fillStyle = '#475569'; ctx.font = '12px "Noto Sans KR", sans-serif';
+        ctx.fillText('사진 인증 등록', bx + 50, 240);
       }
-
-      ctx.fillStyle = '#ecfdf5';
-      ctx.fillRect(32, 378, 696, 62);
-      ctx.fillStyle = '#065f46';
-      ctx.font = 'bold 15px "Noto Sans KR", sans-serif';
-      ctx.fillText(`따라 하기 비결: ${tipTitle}`, 48, 415);
-
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(32, 452, 696, 56);
-      ctx.fillStyle = '#1e293b';
-      ctx.font = 'bold 14px "Noto Sans KR", sans-serif';
-      ctx.fillText(`위생 다짐: “${pledge}”`, 48, 486);
-
+      ctx.fillStyle = '#ecfdf5'; ctx.fillRect(28, 348, 664, 58);
+      ctx.fillStyle = '#065f46'; ctx.font = 'bold 14px "Noto Sans KR", sans-serif';
+      ctx.fillText(`따라 하기 비결: ${tipTitle.slice(0, 38)}`, 44, 382);
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(28, 418, 664, 54);
+      ctx.fillStyle = '#1e293b'; ctx.font = 'bold 13px "Noto Sans KR", sans-serif';
+      ctx.fillText(`위생 다짐: “${pledge.slice(0, 42)}”`, 44, 450);
       return c.toDataURL('image/jpeg', 0.65);
     }
 
     async function seedDemoData() {
-      if (store.submissions.length > 0 || store.authCodes.length > 0) {
-        const ok = await openCustomModal({
-          title: '예시 데이터 덮어쓰기 확인',
-          message: '이미 저장된 데이터가 있습니다.\n기존 데이터를 지우고 시연용 예시 데이터로 새로 채우시겠습니까?',
-          showCancel: true,
-          okText: '덮어쓰기'
-        });
-        if (!ok) return;
-      }
-
       const now = Date.now();
-      const demoCodes = [
-        { id: 'code_1', code: 'PJ-2027-1001', agencyName: '파주햇살어린이집', agencyType: '어린이급식소', hasVoted: true, votedAt: now - 3600000 },
-        { id: 'code_2', code: 'PJ-2027-1002', agencyName: '운정푸른유치원', agencyType: '어린이급식소', hasVoted: true, votedAt: now - 3000000 },
-        { id: 'code_3', code: 'PJ-2027-1003', agencyName: '금촌별빛어린이집', agencyType: '어린이급식소', hasVoted: false },
-        { id: 'code_4', code: 'PJ-2027-1004', agencyName: '교하꿈나무어린이집', agencyType: '어린이급식소', hasVoted: false },
-        { id: 'code_5', code: 'PJ-2027-1005', agencyName: '파주행복노인복지센터', agencyType: '사회복지급식소', hasVoted: true, votedAt: now - 2400000 },
-        { id: 'code_6', code: 'PJ-2027-1006', agencyName: '문산사랑요양원', agencyType: '사회복지급식소', hasVoted: false },
-        { id: 'code_7', code: 'PJ-2027-1007', agencyName: '적성실버케어센터', agencyType: '사회복지급식소', hasVoted: false },
-        { id: 'code_8', code: 'PJ-2027-1008', agencyName: '탄현나눔주간보호센터', agencyType: '사회복지급식소', hasVoted: false }
+      store.authCodes = [
+        { id: 'c1', code: 'PJ-2027-1001', agencyName: '파주햇살어린이집', agencyType: '어린이급식소', hasVoted: true, votedAt: now - 3600000 },
+        { id: 'c2', code: 'PJ-2027-1002', agencyName: '운정푸른유치원', agencyType: '어린이급식소', hasVoted: true, votedAt: now - 3000000 },
+        { id: 'c3', code: 'PJ-2027-1003', agencyName: '금촌별빛어린이집', agencyType: '어린이급식소', hasVoted: false },
+        { id: 'c4', code: 'PJ-2027-1004', agencyName: '교하꿈나무어린이집', agencyType: '어린이급식소', hasVoted: false },
+        { id: 'c5', code: 'PJ-2027-1005', agencyName: '파주행복노인복지센터', agencyType: '사회복지급식소', hasVoted: true, votedAt: now - 2400000 },
+        { id: 'c6', code: 'PJ-2027-1006', agencyName: '문산사랑요양원', agencyType: '사회복지급식소', hasVoted: false },
+        { id: 'c7', code: 'PJ-2027-1007', agencyName: '적성실버케어센터', agencyType: '사회복지급식소', hasVoted: false },
+        { id: 'c8', code: 'PJ-2027-1008', agencyName: '탄현나눔주간보호센터', agencyType: '사회복지급식소', hasVoted: false }
       ];
 
-      const demoSubsRaw = [
-        {
-          id: 'sub_1', agencyName: '파주햇살어린이집', agencyType: '어린이급식소', missionId: '1차', status: 'approved',
-          manager: '김햇살', contact: '031-940-1001',
-          tipTitle: '색깔 집게와 방수 이름표로 소비기한 임박 식재료 3초 구분하기',
-          pledge: '개봉한 모든 식재료에 이름표와 개봉일을 꼭 붙이고 매주 확인하겠습니다!'
-        },
-        {
-          id: 'sub_2', agencyName: '운정푸른유치원', agencyType: '어린이급식소', missionId: '2차', status: 'approved',
-          manager: '이푸른', contact: '031-940-1002',
-          tipTitle: '선반별 색깔 이름표와 투명 밀폐용기로 냉장고 제자리 지키기',
-          pledge: '식재료별 제자리를 지키고 손질한 식재료는 반드시 밀폐용기에 보관하겠습니다!'
-        },
-        {
-          id: 'sub_3', agencyName: '금촌별빛어린이집', agencyType: '어린이급식소', missionId: '3차', status: 'approved',
-          manager: '박별빛', contact: '031-940-1003',
-          tipTitle: '조리실 마감 10분 체크리스트로 행주·배수구 매일 반짝 관리',
-          pledge: '하루 조리 마감 후 세척도구와 배수구까지 꼼꼼히 정리하겠습니다!'
-        },
-        {
-          id: 'sub_4', agencyName: '파주행복노인복지센터', agencyType: '사회복지급식소', missionId: '1차', status: 'approved',
-          manager: '최행복', contact: '031-940-1005',
-          tipTitle: '큰 글씨 소비기한 표지판으로 누구나 한눈에 확인하는 선입선출',
-          pledge: '소비기한이 지난 식재료가 단 하나도 없도록 매일 점검하겠습니다!'
-        },
-        {
-          id: 'sub_5', agencyName: '문산사랑요양원', agencyType: '사회복지급식소', missionId: '2차', status: 'approved',
-          manager: '정사랑', contact: '031-940-1006',
-          tipTitle: '전처리 식재료 전용 밀폐바구니와 온도 자석판으로 완벽 보관',
-          pledge: '적정 보관 온도를 매일 2회 확인하고 교차오염을 철저히 예방하겠습니다!'
-        },
-        {
-          id: 'sub_6', agencyName: '적성실버케어센터', agencyType: '사회복지급식소', missionId: '3차', status: 'approved',
-          manager: '한실버', contact: '031-940-1007',
-          tipTitle: '매주 금요일 10분 집중 청소로 원료보관실 바닥 띄움·청결 유지',
-          pledge: '보이지 않는 틈새와 원료보관실까지 매일 꼼꼼히 정리하겠습니다!'
-        },
-        {
-          id: 'sub_7', agencyName: '교하꿈나무어린이집', agencyType: '어린이급식소', missionId: '2차', status: 'pending',
-          manager: '윤꿈나', contact: '031-940-1004',
-          tipTitle: '냉장고 문 앞 구역 안내도로 신입 조리원도 헷갈리지 않는 정리법',
-          pledge: '누가 정리해도 똑같이 깔끔한 냉장고 보관 문화를 만들겠습니다!'
-        }
+      const rawSubs = [
+        { id: 's1', agencyName: '파주햇살어린이집', agencyType: '어린이급식소', missionId: '1차', status: 'approved', manager: '김햇살', contact: '031-940-1001', tipTitle: '색깔 집게와 방수 이름표로 소비기한 임박 식재료 3초 구분하기', pledge: '개봉한 모든 식재료에 이름표와 개봉일을 꼭 붙이겠습니다!' },
+        { id: 's2', agencyName: '운정푸른유치원', agencyType: '어린이급식소', missionId: '2차', status: 'approved', manager: '이푸른', contact: '031-940-1002', tipTitle: '선반별 색깔 이름표와 투명 밀폐용기로 냉장고 제자리 지키기', pledge: '손질한 식재료는 반드시 밀폐용기에 보관하겠습니다!' },
+        { id: 's3', agencyName: '금촌별빛어린이집', agencyType: '어린이급식소', missionId: '3차', status: 'approved', manager: '박별빛', contact: '031-940-1003', tipTitle: '조리실 마감 10분 점검표로 행주·배수구 매일 반짝 관리', pledge: '하루 조리 마감 후 세척도구와 배수구까지 깨끗이 정리하겠습니다!' },
+        { id: 's4', agencyName: '파주행복노인복지센터', agencyType: '사회복지급식소', missionId: '1차', status: 'approved', manager: '최행복', contact: '031-940-1005', tipTitle: '큰 글씨 소비기한 표지판으로 누구나 한눈에 확인하는 선입선출', pledge: '소비기한이 지난 식재료가 단 하나도 없도록 매일 점검하겠습니다!' },
+        { id: 's5', agencyName: '문산사랑요양원', agencyType: '사회복지급식소', missionId: '2차', status: 'approved', manager: '정사랑', contact: '031-940-1006', tipTitle: '전처리 식재료 전용 밀폐바구니와 온도 자석판으로 완벽 보관', pledge: '적정 보관 온도를 매일 2회 확인하고 교차오염을 예방하겠습니다!' },
+        { id: 's6', agencyName: '적성실버케어센터', agencyType: '사회복지급식소', missionId: '3차', status: 'approved', manager: '한실버', contact: '031-940-1007', tipTitle: '매주 금요일 10분 집중 청소로 원료보관실 바닥 띄움·청결 유지', pledge: '보이지 않는 틈새와 원료보관실까지 매일 꼼꼼히 정리하겠습니다!' },
+        { id: 's7', agencyName: '교하꿈나무어린이집', agencyType: '어린이급식소', missionId: '1차', status: 'pending', manager: '윤꿈나', contact: '031-940-1004', tipTitle: '냉장고 문 앞 소비기한 알림 자석판으로 선입선출 한눈에 관리', pledge: '누가 정리해도 똑같이 깔끔한 식재료 관리 문화를 만들겠습니다!' }
       ];
 
-      const demoSubs = demoSubsRaw.map((s, i) => ({
+      store.submissions = rawSubs.map((s, i) => ({
         ...s,
         images: [generateDemoSheetImage(s.agencyName, s.agencyType, s.missionId, s.tipTitle, s.pledge)],
         rejectReason: '',
         createdAt: now - (7 - i) * 600000
       }));
 
-      const demoVotes = [
-        { id: 'vote_1', authCode: 'PJ-2027-1001', voterAgencyName: '파주햇살어린이집', voterAgencyType: '어린이급식소', submissionId: 'sub_2', targetAgencyName: '운정푸른유치원', targetMissionId: '2차', votedAt: now - 3600000 },
-        { id: 'vote_2', authCode: 'PJ-2027-1002', voterAgencyName: '운정푸른유치원', voterAgencyType: '어린이급식소', submissionId: 'sub_1', targetAgencyName: '파주햇살어린이집', targetMissionId: '1차', votedAt: now - 3000000 },
-        { id: 'vote_3', authCode: 'PJ-2027-1005', voterAgencyName: '파주행복노인복지센터', voterAgencyType: '사회복지급식소', submissionId: 'sub_5', targetAgencyName: '문산사랑요양원', targetMissionId: '2차', votedAt: now - 2400000 }
+      store.activityLogs = [
+        { id: 'a1', roundId: '1차', activityName: '위생 지식 한판승부! (퀴즈)', agencyName: '파주햇살어린이집', agencyType: '어린이급식소', scoreText: '7/7 (100점)', createdAt: now - 5000000 },
+        { id: 'a2', roundId: '2차', activityName: '가로세로 위생 낱말 맞추기', agencyName: '운정푸른유치원', agencyType: '어린이급식소', scoreText: '21/21 (100점)', createdAt: now - 4000000 },
+        { id: 'a3', roundId: '3차', activityName: '조리실 속 숨은 오류 찾기', agencyName: '파주행복노인복지센터', agencyType: '사회복지급식소', scoreText: '7/7 (100점)', createdAt: now - 3000000 }
       ];
 
-      store = { submissions: demoSubs, authCodes: demoCodes, votes: demoVotes };
+      store.votes = [
+        { id: 'v1', authCode: 'PJ-2027-1001', voterAgencyName: '파주햇살어린이집', voterAgencyType: '어린이급식소', submissionId: 's2', targetAgencyName: '운정푸른유치원', targetMissionId: '2차', votedAt: now - 3600000 },
+        { id: 'v2', authCode: 'PJ-2027-1002', voterAgencyName: '운정푸른유치원', voterAgencyType: '어린이급식소', submissionId: 's1', targetAgencyName: '파주햇살어린이집', targetMissionId: '1차', votedAt: now - 3000000 },
+        { id: 'v3', authCode: 'PJ-2027-1005', voterAgencyName: '파주행복노인복지센터', voterAgencyType: '사회복지급식소', submissionId: 's5', targetAgencyName: '문산사랑요양원', targetMissionId: '2차', votedAt: now - 2400000 }
+      ];
+
       verifiedAuthCode = null;
-      if (saveStore()) {
-        showToast('시연용 예시 데이터(승인 6건, 대기 1건, 인증번호 8개)가 생성되었습니다!');
-      }
+      saveStore();
+      showToast('시연용 예시 데이터(실천 기록지 7건, 활동지 3건, 인증번호 8개)가 생성되었습니다!');
     }
 
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    // 앱 시작
+    // 앱 초기화
     window.addEventListener('DOMContentLoaded', () => {
       loadStore();
+      initQuizUI();
+      initCrosswordUI();
+      renderKitchenErrorState();
       setupDragAndDrop();
       switchView('home');
       refreshAllUI();
